@@ -57,14 +57,19 @@ export default function ToolSearch({ pdf = [] }: { pdf?: Tool[] }) {
     ? "Search PDF and image tools"
     : "Search image tools";
   return (
-    <div role="search" className="w-full max-w-xl mb-6 text-left">
+    <div
+      role="search"
+      className={
+        pdf.length ? "w-full text-left" : "w-full max-w-xl mb-6 text-left"
+      }
+    >
       <div className="relative">
         <input
           type="search"
           aria-label={label}
-          placeholder={label + "…"}
+          placeholder={pdf.length ? "Search tools…" : label + "…"}
           value={query}
-          className="w-full rounded-lg px-4 py-3 border text-base"
+          className="w-full rounded-lg px-4 py-2 border text-base"
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={(e) => {
             if (e.key === "Escape") setQuery("");
@@ -78,43 +83,61 @@ export default function ToolSearch({ pdf = [] }: { pdf?: Tool[] }) {
         />
       </div>
       <div
-        role="status"
-        className="text-sm"
-        style={{ color: "var(--text-soft)" }}
+        hidden={!query.trim()}
+        className={
+          pdf.length
+            ? "absolute top-full -right-14 lg:right-0 mt-2 rounded-lg shadow-xl p-3 w-[min(90vw,380px)]"
+            : ""
+        }
+        style={
+          pdf.length
+            ? {
+                background: "var(--surface)",
+                border: "1px solid var(--border)",
+              }
+            : undefined
+        }
       >
-        {query.trim() && (
-          <p className="mt-2">
-            {matches.length
-              ? matches.length +
-                (matches.length === 1 ? " tool found" : " tools found")
-              : "No matching tools. Try a different name or task."}
-          </p>
+        <div
+          role="status"
+          className="text-sm"
+          style={{ color: "var(--text-soft)" }}
+        >
+          {query.trim() && (
+            <p className="mt-2">
+              {matches.length
+                ? matches.length +
+                  (matches.length === 1 ? " tool found" : " tools found")
+                : "No matching tools. Try a different name or task."}
+            </p>
+          )}
+        </div>
+        {matches.length > 0 && (
+          <ul
+            className="mt-2 max-h-64 overflow-auto rounded-lg"
+            style={{ background: "var(--bg)" }}
+          >
+            {matches.map(({ tool }) => (
+              <li key={tool.route}>
+                <Link
+                  href={tool.route}
+                  prefetch={false}
+                  className="block px-4 py-3 hover:underline focus:underline"
+                >
+                  <span className="font-semibold">{tool.name}</span>
+                  <span
+                    className="block text-sm"
+                    style={{ color: "var(--text-muted)" }}
+                  >
+                    {tool.desc}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         )}
       </div>
-      {matches.length > 0 && (
-        <ul
-          className="mt-2 max-h-64 overflow-auto rounded-lg"
-          style={{ background: "var(--bg)" }}
-        >
-          {matches.map(({ tool }) => (
-            <li key={tool.route}>
-              <Link
-                href={tool.route}
-                prefetch={false}
-                className="block px-4 py-3 hover:underline focus:underline"
-              >
-                <span className="font-semibold">{tool.name}</span>
-                <span
-                  className="block text-sm"
-                  style={{ color: "var(--text-muted)" }}
-                >
-                  {tool.desc}
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      )}
     </div>
   );
 }
+

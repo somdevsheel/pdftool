@@ -1,8 +1,10 @@
+import { absoluteUrl } from '@/lib/seo';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy | Freenoo',
+  alternates: { canonical: absoluteUrl('/privacy') },
+  title: 'Privacy Policy',
   description: 'Privacy Policy for Freenoo — Free Online PDF Tools',
 };
 

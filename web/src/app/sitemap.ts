@@ -1,7 +1,7 @@
 import { imageTools } from '@/components/image-tools/catalog';
 import { MetadataRoute } from 'next';
 
-const BASE_URL = 'https://www.freenoo.com';
+import { absoluteUrl } from '@/lib/seo';
 
 // ─── Priority tiers ────────────────────────────────────────────────────────
 //  1.0  Homepage
@@ -18,7 +18,8 @@ const BASE_URL = 'https://www.freenoo.com';
 type Freq = MetadataRoute.Sitemap[number]['changeFrequency'];
 
 function entry(url: string, priority: number, freq: Freq = 'monthly'): MetadataRoute.Sitemap[number] {
-  return { url: `${BASE_URL}${url}`, lastModified: new Date(), changeFrequency: freq, priority };
+  // Omit lastModified until a reliable content date is available.
+  return { url: absoluteUrl(url), changeFrequency: freq, priority };
 }
 
 // ─── Primary tool pages (0.9) ─────────────────────────────────────────────
@@ -45,17 +46,14 @@ const LONG_TAIL: string[] = [
   '/reduce-pdf-size',
   '/pdf-compressor',
   '/convert-image-to-pdf',
-  '/reorder',
   '/reorder-pages',
 ];
 
 // ─── Supporting page-management tools (0.5) ───────────────────────────────
 const SUPPORTING: string[] = [
-  '/organize',
   '/organize-pages',
   '/delete-pages',
   '/extract-pages',
-  '/extract',
   '/number-pages',
   '/crop',
   '/insert',
@@ -108,6 +106,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...ESIGN.map((p) => entry(p, 0.5, 'monthly')),
 
     // Other pages
-    ...OTHER.map((p) => entry(p, 0.5, 'monthly')),
+    ...OTHER.map((p) => entry(p, 0.5, 'daily')),
+    entry('/privacy', 0.3, 'yearly'),
+    entry('/terms', 0.3, 'yearly'),
   ];
 }

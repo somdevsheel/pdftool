@@ -1,4 +1,4 @@
-import ToolSearch from '@/components/ToolSearch';
+import { pdfCatalog, COMING_SOON } from '@/lib/pdfCatalog';
 import { imageTools } from '@/components/image-tools/catalog';
 import Link from 'next/link';
 import { TopAd } from '../components/ads/TopAd';
@@ -15,10 +15,7 @@ export const metadata = buildToolMetadata({"path":"/","title":"Freenoo: Free Onl
 ───────────────────────────────────────────────────────────── */
 const EDIT_TOOLS = [
   {
-    id: 'merge',
-    name: 'Merge PDFs',
-    desc: 'Merge multiple PDF files into one document',
-    route: '/merge-pdf',
+    ...pdfCatalog['merge'],
     color: '#6B7FD7',
     icon: (
       <svg viewBox="0 0 40 40" fill="none" width="36" height="36">
@@ -29,10 +26,7 @@ const EDIT_TOOLS = [
     ),
   },
   {
-    id: 'split',
-    name: 'Split a PDF',
-    desc: 'Separate a PDF into multiple files',
-    route: '/split-pdf',
+    ...pdfCatalog['split'],
     color: '#E8526A',
     icon: (
       <svg viewBox="0 0 40 40" fill="none" width="36" height="36">
@@ -43,10 +37,7 @@ const EDIT_TOOLS = [
     ),
   },
   {
-    id: 'compress',
-    name: 'Compress a PDF',
-    desc: 'Reduce file size without losing quality',
-    route: '/compress-pdf',
+    ...pdfCatalog['compress'],
     color: '#F5A623',
     icon: (
       <svg viewBox="0 0 40 40" fill="none" width="36" height="36">
@@ -57,10 +48,7 @@ const EDIT_TOOLS = [
     ),
   },
   {
-    id: 'organize',
-    name: 'Organize pages',
-    desc: 'Reorder, delete, or rearrange PDF pages',
-    route: '/organize',
+    ...pdfCatalog['organize'],
     color: '#3FC87A',
     icon: (
       <svg viewBox="0 0 40 40" fill="none" width="36" height="36">
@@ -73,10 +61,7 @@ const EDIT_TOOLS = [
     ),
   },
   {
-    id: 'rotate',
-    name: 'Rotate pages',
-    desc: 'Rotate one or all pages left or right',
-    route: '/rotate-pdf',
+    ...pdfCatalog['rotate'],
     color: '#F5A623',
     icon: (
       <svg viewBox="0 0 40 40" fill="none" width="36" height="36">
@@ -87,10 +72,7 @@ const EDIT_TOOLS = [
     ),
   },
   {
-    id: 'delete-pages',
-    name: 'Delete pages',
-    desc: 'Remove unwanted pages from your PDF',
-    route: '/delete-pages',
+    ...pdfCatalog['delete-pages'],
     color: '#C17EE8',
     icon: (
       <svg viewBox="0 0 40 40" fill="none" width="36" height="36">
@@ -102,10 +84,7 @@ const EDIT_TOOLS = [
     ),
   },
   {
-    id: 'extract',
-    name: 'Extract pages',
-    desc: 'Save selected pages as a new PDF',
-    route: '/extract',
+    ...pdfCatalog['extract'],
     color: '#5BB8F5',
     icon: (
       <svg viewBox="0 0 40 40" fill="none" width="36" height="36">
@@ -116,10 +95,7 @@ const EDIT_TOOLS = [
     ),
   },
   {
-    id: 'reorder',
-    name: 'Reorder pages',
-    desc: 'Drag and drop to rearrange page order',
-    route: '/reorder',
+    ...pdfCatalog['reorder'],
     color: '#E87CF3',
     icon: (
       <svg viewBox="0 0 40 40" fill="none" width="36" height="36">
@@ -131,10 +107,7 @@ const EDIT_TOOLS = [
     ),
   },
   {
-    id: 'insert',
-    name: 'Insert pages',
-    desc: 'Add pages into an existing PDF',
-    route: '/insert',
+    ...pdfCatalog['insert'],
     color: '#5BB8F5',
     icon: (
       <svg viewBox="0 0 40 40" fill="none" width="36" height="36">
@@ -146,10 +119,7 @@ const EDIT_TOOLS = [
     ),
   },
   {
-    id: 'crop',
-    name: 'Crop pages',
-    desc: 'Trim margins and resize PDF pages',
-    route: '/crop',
+    ...pdfCatalog['crop'],
     color: '#3FC87A',
     icon: (
       <svg viewBox="0 0 40 40" fill="none" width="36" height="36">
@@ -160,10 +130,7 @@ const EDIT_TOOLS = [
     ),
   },
   {
-    id: 'protect',
-    name: 'Protect a PDF',
-    desc: 'Lock your PDF with a password',
-    route: '/protect-pdf',
+    ...pdfCatalog['protect'],
     color: '#5BB8F5',
     icon: (
       <svg viewBox="0 0 40 40" fill="none" width="36" height="36">
@@ -174,10 +141,7 @@ const EDIT_TOOLS = [
     ),
   },
   {
-    id: 'number-pages',
-    name: 'Number pages',
-    desc: 'Stamp page numbers onto your PDF',
-    route: '/number-pages',
+    ...pdfCatalog['number-pages'],
     color: '#E87CF3',
     icon: (
       <svg viewBox="0 0 40 40" fill="none" width="36" height="36">
@@ -189,10 +153,7 @@ const EDIT_TOOLS = [
     ),
   },
   {
-    id: 'edit',
-    name: 'Edit PDF',
-    desc: 'Add text, annotations, and highlights',
-    route: '/edit-pdf',
+    ...pdfCatalog['edit'],
     color: '#F5A623',
     icon: (
       <svg viewBox="0 0 40 40" fill="none" width="36" height="36">
@@ -204,10 +165,7 @@ const EDIT_TOOLS = [
     ),
   },
   {
-    id: 'ocr',
-    name: 'Recognize text with OCR',
-    desc: 'Make text in your PDF searchable and editable',
-    route: '/pdf-ocr',
+    ...pdfCatalog['ocr'],
     color: '#3FC87A',
     icon: (
       <svg viewBox="0 0 40 40" fill="none" width="36" height="36">
@@ -225,10 +183,7 @@ const EDIT_TOOLS = [
 ───────────────────────────────────────────────────────────── */
 const CONVERT_TOOLS = [
   {
-    id: 'pdf-to-word',
-    name: 'PDF to Word',
-    desc: 'Convert PDFs to Microsoft Word files',
-    route: '/pdf-to-word',
+    ...pdfCatalog['pdf-to-word'],
     color: '#2B5EE8',
     icon: (
       <svg viewBox="0 0 40 40" fill="none" width="36" height="36">
@@ -239,10 +194,7 @@ const CONVERT_TOOLS = [
     ),
   },
   {
-    id: 'pdf-to-ppt',
-    name: 'PDF to PPT',
-    desc: 'Convert PDFs to Microsoft PowerPoint files',
-    route: '/pdf-to-ppt',
+    ...pdfCatalog['pdf-to-ppt'],
     color: '#E8522A',
     icon: (
       <svg viewBox="0 0 40 40" fill="none" width="36" height="36">
@@ -254,10 +206,7 @@ const CONVERT_TOOLS = [
     ),
   },
   {
-    id: 'pdf-to-excel',
-    name: 'PDF to Excel',
-    desc: 'Convert PDFs to Microsoft Excel files',
-    route: '/pdf-to-excel',
+    ...pdfCatalog['pdf-to-excel'],
     color: '#1E7E34',
     icon: (
       <svg viewBox="0 0 40 40" fill="none" width="36" height="36">
@@ -268,10 +217,7 @@ const CONVERT_TOOLS = [
     ),
   },
   {
-    id: 'pdf-to-jpg',
-    name: 'PDF to Image',
-    desc: 'Convert PDFs to JPG or other image formats',
-    route: '/pdf-to-jpg',
+    ...pdfCatalog['pdf-to-jpg'],
     color: '#C17EE8',
     icon: (
       <svg viewBox="0 0 40 40" fill="none" width="36" height="36">
@@ -283,10 +229,7 @@ const CONVERT_TOOLS = [
     ),
   },
   {
-    id: 'word-to-pdf',
-    name: 'Word to PDF',
-    desc: 'Convert Microsoft Word files to PDF',
-    route: '/word-to-pdf',
+    ...pdfCatalog['word-to-pdf'],
     color: '#2B5EE8',
     icon: (
       <svg viewBox="0 0 40 40" fill="none" width="36" height="36">
@@ -298,10 +241,7 @@ const CONVERT_TOOLS = [
     ),
   },
   {
-    id: 'ppt-to-pdf',
-    name: 'PPT to PDF',
-    desc: 'Convert Microsoft PowerPoint files to PDF',
-    route: '/ppt-to-pdf',
+    ...pdfCatalog['ppt-to-pdf'],
     color: '#E8522A',
     icon: (
       <svg viewBox="0 0 40 40" fill="none" width="36" height="36">
@@ -314,10 +254,7 @@ const CONVERT_TOOLS = [
     ),
   },
   {
-    id: 'excel-to-pdf',
-    name: 'Excel to PDF',
-    desc: 'Convert Microsoft Excel files to PDF',
-    route: '/excel-to-pdf',
+    ...pdfCatalog['excel-to-pdf'],
     color: '#1E7E34',
     icon: (
       <svg viewBox="0 0 40 40" fill="none" width="36" height="36">
@@ -329,10 +266,7 @@ const CONVERT_TOOLS = [
     ),
   },
   {
-    id: 'convert',
-    name: 'Image to PDF',
-    desc: 'Convert JPG, PNG, and other images to PDF',
-    route: '/jpg-to-pdf',
+    ...pdfCatalog['convert'],
     color: '#5BB8F5',
     icon: (
       <svg viewBox="0 0 40 40" fill="none" width="36" height="36">
@@ -351,10 +285,7 @@ const CONVERT_TOOLS = [
 ───────────────────────────────────────────────────────────── */
 const ESIGN_TOOLS = [
   {
-    id: 'fill-sign',
-    name: 'Fill & Sign',
-    desc: 'Complete a form and add your signature',
-    route: '/sign-pdf',
+    ...pdfCatalog['fill-sign'],
     color: '#C17EE8',
     icon: (
       <svg viewBox="0 0 40 40" fill="none" width="36" height="36">
@@ -366,10 +297,7 @@ const ESIGN_TOOLS = [
     ),
   },
   {
-    id: 'request-signatures',
-    name: 'Request e-signatures',
-    desc: 'Send a document to anyone to e-sign online fast',
-    route: '/request-signatures',
+    ...pdfCatalog['request-signatures'],
     color: '#6B7FD7',
     icon: (
       <svg viewBox="0 0 40 40" fill="none" width="36" height="36">
@@ -381,10 +309,7 @@ const ESIGN_TOOLS = [
     ),
   },
   {
-    id: 'add-signature',
-    name: 'Add a signature',
-    desc: 'Sign a document yourself',
-    route: '/add-signature',
+    ...pdfCatalog['add-signature'],
     color: '#5BB8F5',
     icon: (
       <svg viewBox="0 0 40 40" fill="none" width="36" height="36">
@@ -396,10 +321,7 @@ const ESIGN_TOOLS = [
     ),
   },
   {
-    id: 'esign-template',
-    name: 'Create e-sign template',
-    desc: 'Create a reusable document to send for e-signature faster',
-    route: '/esign-template',
+    ...pdfCatalog['esign-template'],
     color: '#C17EE8',
     icon: (
       <svg viewBox="0 0 40 40" fill="none" width="36" height="36">
@@ -410,10 +332,7 @@ const ESIGN_TOOLS = [
     ),
   },
   {
-    id: 'web-form',
-    name: 'Create a web form',
-    desc: 'Add forms to your website and collect data online',
-    route: '/web-form',
+    ...pdfCatalog['web-form'],
     color: '#E8526A',
     icon: (
       <svg viewBox="0 0 40 40" fill="none" width="36" height="36">
@@ -425,10 +344,7 @@ const ESIGN_TOOLS = [
     ),
   },
   {
-    id: 'send-bulk',
-    name: 'Send in bulk',
-    desc: 'Send a document to many people at once to sign individually',
-    route: '/send-bulk',
+    ...pdfCatalog['send-bulk'],
     color: '#6B7FD7',
     icon: (
       <svg viewBox="0 0 40 40" fill="none" width="36" height="36">
@@ -441,10 +357,7 @@ const ESIGN_TOOLS = [
     ),
   },
   {
-    id: 'esign-branding',
-    name: 'Add e-sign branding',
-    desc: 'Add your company name, logo, and a custom URL to e-sign agreements',
-    route: '/esign-branding',
+    ...pdfCatalog['esign-branding'],
     color: '#3FC87A',
     icon: (
       <svg viewBox="0 0 40 40" fill="none" width="36" height="36">
@@ -461,10 +374,7 @@ type ToolDef = { id: string; name: string; desc: string; route: string; color: s
 
 // Tools whose pages exist but only show a "coming soon" notice. Keep this in sync as
 // each one ships, so the homepage never presents an unfinished tool as working.
-const COMING_SOON = new Set([
-  'edit', 'ocr', 'fill-sign', 'request-signatures', 'add-signature',
-  'esign-template', 'web-form', 'send-bulk', 'esign-branding',
-]);
+
 
 const AVAILABLE_TOOL_COUNT = [...EDIT_TOOLS, ...CONVERT_TOOLS, ...ESIGN_TOOLS]
   .filter((t) => !COMING_SOON.has(t.id)).length;
@@ -523,7 +433,6 @@ export default function HomePage() {
             <p className="text-base mb-8 max-w-xl" style={{ color: 'var(--text-muted)' }}>
               Freenoo offers {AVAILABLE_TOOL_COUNT} professional PDF tools that are completely free to use. You can also <Link href="/image-tools" className="underline">edit images</Link>, remove backgrounds and resize photos without signing up.
             </p>           
-            <ToolSearch pdf={[...EDIT_TOOLS, ...CONVERT_TOOLS, ...ESIGN_TOOLS].filter(t => !COMING_SOON.has(t.id)).map(({name, desc, route}) => ({name, desc, route}))} />
             <div className="flex flex-wrap gap-3">
               <Link href="/merge" className="btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded text-sm font-medium text-white">
                 Get started

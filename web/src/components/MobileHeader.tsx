@@ -1,4 +1,5 @@
 'use client';
+import HeaderSearch from './HeaderSearch';
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -68,12 +69,12 @@ export default function MobileHeader() {
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-1 text-sm">
+        <nav className="hidden lg:flex items-center gap-1 text-sm">
           {NAV_LINKS.map(([label, href]) => (
             <a
               key={href}
               href={href}
-              className="nav-link px-4 py-2 rounded text-sm transition-all duration-150"
+              className="nav-link px-2 py-2 rounded text-sm transition-all duration-150"
               style={(label === 'Tech News' || label === 'Blog') ? { color: 'var(--accent)' } : {}}
             >
               {label}
@@ -87,9 +88,10 @@ export default function MobileHeader() {
             Free · No account · Files auto-deleted
           </div> */}
 
+          <HeaderSearch key={pathname} />
           {/* Hamburger — only on mobile */}
           <button
-            className="md:hidden flex flex-col justify-center items-center gap-1.5 p-2 rounded-lg transition-all"
+            className="lg:hidden flex flex-col justify-center items-center gap-1.5 p-2 rounded-lg transition-all"
             style={{ background: open ? 'var(--surface-2)' : 'transparent', border: '1px solid transparent', cursor: 'pointer' }}
             onClick={() => setOpen(o => !o)}
             aria-label="Toggle menu"
@@ -127,7 +129,7 @@ export default function MobileHeader() {
 
       {/* Mobile dropdown
       <div
-        className="md:hidden overflow-hidden transition-all duration-200"
+        className="lg:hidden overflow-hidden transition-all duration-200"
         style={{
           maxHeight: open ? 600 : 0,
           borderTop: open ? '1px solid var(--border)' : 'none',
@@ -140,7 +142,7 @@ export default function MobileHeader() {
 
         {/* Mobile dropdown */}
       <div
-        className="md:hidden overflow-hidden transition-all duration-200"
+        className="lg:hidden overflow-hidden transition-all duration-200"
         style={{
           maxHeight: open ? 600 : 0,
           position: 'absolute',
