@@ -1,5 +1,6 @@
 "use client";
 
+import { imageEvent } from "./image-tools/events";
 import Link from "next/link";
 import { useState } from "react";
 import { imageTools } from "./image-tools/catalog";
@@ -27,6 +28,11 @@ function normalize(s: string) {
     .trim();
 }
 export default function ToolSearch({ pdf = [] }: { pdf?: Tool[] }) {
+  function recordSelection(route: string) {
+    imageEvent("tool_searched", route.slice(1), {
+      source: pdf.length ? "header" : "directory",
+    });
+  }
   const [query, setQuery] = useState("");
   const text = normalize(query);
   const matches = text
@@ -77,8 +83,10 @@ export default function ToolSearch({ pdf = [] }: { pdf?: Tool[] }) {
               e.key === "Enter" &&
               !e.nativeEvent.isComposing &&
               matches.length === 1
-            )
+            ) {
+              recordSelection(matches[0].tool.route);
               window.location.assign(matches[0].tool.route);
+            }
           }}
         />
       </div>
@@ -121,6 +129,7 @@ export default function ToolSearch({ pdf = [] }: { pdf?: Tool[] }) {
               <li key={tool.route}>
                 <Link
                   href={tool.route}
+                  onClick={() => recordSelection(tool.route)}
                   prefetch={false}
                   className="block px-4 py-3 hover:underline focus:underline"
                 >
@@ -140,4 +149,3 @@ export default function ToolSearch({ pdf = [] }: { pdf?: Tool[] }) {
     </div>
   );
 }
-

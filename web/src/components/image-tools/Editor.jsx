@@ -1,4 +1,5 @@
 "use client";
+import { imageEvent } from "./events";
 import "./editor.css";
 import React, { useState, useRef, useLayoutEffect } from "react";
 import { cut, png } from "./mask";
@@ -18,15 +19,29 @@ export default function Editor({ tool }) {
   const [fill, setFill] = useState("");
   const [advanced, setAdvanced] = useState(false);
   useLayoutEffect(() => {
+    let input = "";
+    let sourceBytes = 0;
+    const report = (event, data) => imageEvent(event, tool.slug, data);
     let backdrop = null,
       request = 0;
     function background(value) {
       request++;
+      const previousKind =
+        typeof backdrop === "string"
+          ? "color"
+          : backdrop
+            ? "photo"
+            : "transparent";
+      const kind =
+        typeof value === "string" ? "color" : value ? "photo" : "transparent";
       backdrop?.close?.();
       backdrop = value;
       setFill(typeof value === "string" ? value : value ? "photo" : "");
       if (!value && mask) change("PNG");
       else render();
+      // Group live color-picker updates into one change per background mode.
+      if (mask && (kind !== previousKind || kind === "photo"))
+        report("background_changed", { background: kind });
     }
     async function upload(f) {
       if (!f || !mask) return;
@@ -39,6 +54,7 @@ export default function Editor({ tool }) {
         }
         background(photo);
       } catch {
+        report("processing_failed", { stage: "background_upload" });
         msg.textContent = "Choose a valid background photo.";
       }
     }
@@ -70,7 +86,9 @@ export default function Editor({ tool }) {
         setRemoved(true);
         busy = false;
         change("PNG");
+        report("background_removed");
       } catch (e) {
+        report("processing_failed", { stage: "cutout" });
         console.error(e);
         msg.textContent = e.message;
       } finally {
@@ -260,6 +278,8 @@ export default function Editor({ tool }) {
         let initial = !img;
         img?.close();
         img = im;
+        input = f.type.split("/")[1];
+        sourceBytes = f.size;
         mask = null;
         background(null);
         setRemoved(false);
@@ -273,10 +293,12 @@ export default function Editor({ tool }) {
           h.value = im.height;
         }
         selectRatio(ratio);
+        report("image_uploaded", { input });
         if (panel.dataset.studio === "true") await toggle();
         else if (tool.slug === "change-image-dpi") dpi.focus();
         else if (tool.slug === "compress-image") size.focus();
       } catch {
+        report("processing_failed", { stage: "open" });
         msg.textContent = "Could not open image. Try a valid JPG, PNG or WebP.";
       }
     }
@@ -361,6 +383,19 @@ export default function Editor({ tool }) {
           (mask ? "-cutout." : "-resized.") +
           (transparent ? "png" : "jpg");
         link.click();
+        // A click starts the browser download. It cannot confirm a disk write.
+        const output = transparent ? "png" : "jpeg";
+        const [originalWidth, originalHeight] = dims();
+        if (c.width !== originalWidth || c.height !== originalHeight)
+          report("image_resized", { output });
+        if (input !== output) report("image_converted", { input, output });
+        if (
+          !transparent &&
+          a.length < sourceBytes &&
+          (target() !== null || tool.slug === "compress-image")
+        )
+          report("image_compressed", { input, output });
+        report("image_downloaded", { input, output });
         setTimeout(() => URL.revokeObjectURL(link.href), 60000);
         msg.textContent =
           (transparent ? "PNG" : "JPG") +
@@ -370,6 +405,7 @@ export default function Editor({ tool }) {
           dpi.value +
           " DPI";
       } catch (e) {
+        report("processing_failed", { stage: "export" });
         msg.textContent = e.message;
       } finally {
         busy = false;
