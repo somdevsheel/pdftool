@@ -1,3 +1,4 @@
+import ToolSearch from '@/components/ToolSearch';
 import { imageTools } from '@/components/image-tools/catalog';
 import Link from 'next/link';
 import { TopAd } from '../components/ads/TopAd';
@@ -522,6 +523,7 @@ export default function HomePage() {
             <p className="text-base mb-8 max-w-xl" style={{ color: 'var(--text-muted)' }}>
               Freenoo offers {AVAILABLE_TOOL_COUNT} professional PDF tools that are completely free to use. You can also <Link href="/image-tools" className="underline">edit images</Link>, remove backgrounds and resize photos without signing up.
             </p>           
+            <ToolSearch pdf={[...EDIT_TOOLS, ...CONVERT_TOOLS, ...ESIGN_TOOLS].filter(t => !COMING_SOON.has(t.id)).map(({name, desc, route}) => ({name, desc, route}))} />
             <div className="flex flex-wrap gap-3">
               <Link href="/merge" className="btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded text-sm font-medium text-white">
                 Get started
