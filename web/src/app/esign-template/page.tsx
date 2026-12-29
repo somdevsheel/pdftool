@@ -1,73 +1,7 @@
-import type { Metadata } from 'next';
-import { ToolLayout } from '../../components/ToolLayout';
-import { SeoContent } from '../../components/seo/SeoContent';
-import { JsonLd } from '../../components/seo/JsonLd';
-
-const TITLE       = 'Create E-Sign Template — Reusable PDF Signature Form';
-const DESCRIPTION = 'Create reusable e-signature templates for PDF documents. Save time on recurring signature workflows. Free.';
-const CANONICAL   = 'https://www.freenoo.com/esign-template';
-
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: CANONICAL },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: CANONICAL, type: 'website' },
+import UnavailableTool from '@/components/UnavailableTool';
+export const metadata = {
+ title: 'Create e-sign template – Coming soon',
+ robots: {index:false,follow:true},
+ alternates:{canonical:'/esign-template'},
 };
-
-const faqs = [
-  { q: 'Are Freenoo signature templates legally binding?', a: 'Yes, professional formats compliant with Indian Contract Act and global standards. Always get legal review for high-value agreements.' },
-  { q: 'Can I customize template fields before signing?', a: 'Yes, edit all text fields, dates, amounts using the built-in Edit PDF tool before signing.' },
-  { q: 'Do I need signup to use templates?', a: 'No, browse, customize, sign, and download instantly without accounts.' },
-  { q: 'Are templates available in multiple languages?', a: 'Currently in English; Hindi and regional language templates coming soon.' },
-  { q: 'Can I save customized templates for reuse?', a: 'Yes, download your customized version and reuse it for future projects.' },
-  { q: 'Are invoices GST-compliant?', a: 'Invoice templates include GST fields compliant with Indian tax regulations.' },
-];
-
-const relatedTools = [
-  { href: '/fill-sign',          label: 'Fill & Sign',       desc: 'Complete your customized template' },
-  { href: '/request-signatures', label: 'Request Signature', desc: 'Send templated document for approval' },
-  { href: '/add-signature',      label: 'Add Signature',     desc: 'Create signature to use on templates' },
-];
-
-const body = [
-  'Professional, legally-vetted PDF templates for common documents—contracts, invoices, NDAs, rental agreements. Customize fields, add your data, then sign instantly.',
-  <>
-    <strong>Why use Freenoo Signature Templates?</strong>
-    <ul style={{ marginTop: 8, paddingLeft: 18, lineHeight: 2 }}>
-      <li>20+ pre-made templates covering business, legal, HR documents</li>
-      <li>Fully customizable—edit text fields, dates, amounts before signing</li>
-      <li>Legally compliant formats for India and global use</li>
-      <li>100% free—no signup, instant download after customization</li>
-    </ul>
-  </>,
-  <>
-    <strong>Popular templates available:</strong>
-    <ul style={{ marginTop: 8, paddingLeft: 18, lineHeight: 2 }}>
-      <li>Freelance Contract — scope, payment terms, deliverables</li>
-      <li>Invoice Template — professional billing format</li>
-      <li>NDA Template — non-disclosure agreements</li>
-      <li>Rental Agreement — house/vehicle lease contracts</li>
-      <li>Employment Offer Letter — HR hiring documents</li>
-    </ul>
-  </>,
-  'Perfect for: businesses, freelancers, HR teams, landlords, and anyone needing ready-to-sign professional documents.',
-];
-
-export default function EsignTemplatePage() {
-  return (
-    <>
-      <JsonLd toolName="Create E-Sign Template" toolDescription={DESCRIPTION} toolUrl="/esign-template" faqs={faqs} />
-      <ToolLayout title="Create e-sign template" tagline="Create a reusable document to send for e-signature faster" icon="📑" accentColor="#C17EE8">
-        <div style={{ padding: '48px 0', textAlign: 'center' }}>
-          <div style={{ width: 64, height: 64, borderRadius: 16, margin: '0 auto 20px', background: 'var(--surface-2)', border: '1px solid var(--border)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 28 }}>📑</div>
-          <h2 style={{ fontSize: 18, fontWeight: 600, color: 'var(--text)', marginBottom: 10 }}>Create e-sign template</h2>
-          <p style={{ color: 'var(--text-muted)', fontSize: 14, maxWidth: 400, margin: '0 auto 24px', lineHeight: 1.6 }}>Configure your document once with signature fields and reuse it for every new signer. Coming soon.</p>
-          <div className="stamp">🚧 Coming soon</div>
-        </div>
-      </ToolLayout>
-      <div className="max-w-6xl mx-auto px-6 pb-16">
-        <SeoContent heading="How E-Sign Templates Work" body={body} faqs={faqs} relatedTools={relatedTools} />
-      </div>
-    </>
-  );
-}
+export default function Page(){return <UnavailableTool title="Create e-sign template"/>}

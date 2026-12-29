@@ -21,8 +21,7 @@ export const metadata: Metadata = {
     title: `${TITLE} | Freenoo`,
     description: DESCRIPTION,
   },
-  // To hide the page from search until the editor ships, uncomment:
-  // robots: { index: false, follow: true },
+  robots: { index: false, follow: true },
 };
 
 const availableTools = [

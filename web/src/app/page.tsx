@@ -1,3 +1,4 @@
+import { guides, GuideLinks } from '@/components/Guides';
 import { pdfCatalog, COMING_SOON } from '@/lib/pdfCatalog';
 import { imageTools } from '@/components/image-tools/catalog';
 import Link from 'next/link';
@@ -13,7 +14,7 @@ export const metadata = buildToolMetadata({"path":"/","title":"Freenoo: Free Onl
 /* ─────────────────────────────────────────────────────────────
    EDIT section — all tools that work on an existing PDF
 ───────────────────────────────────────────────────────────── */
-const EDIT_TOOLS = [
+const ALL_EDIT_TOOLS = [
   {
     ...pdfCatalog['merge'],
     color: '#6B7FD7',
@@ -280,107 +281,14 @@ const CONVERT_TOOLS = [
   },
 ];
 
-/* ─────────────────────────────────────────────────────────────
-   E-SIGN section
-───────────────────────────────────────────────────────────── */
-const ESIGN_TOOLS = [
-  {
-    ...pdfCatalog['fill-sign'],
-    color: '#C17EE8',
-    icon: (
-      <svg viewBox="0 0 40 40" fill="none" width="36" height="36">
-        <path d="M10 8h14l6 6v18a2 2 0 01-2 2H12a2 2 0 01-2-2V10a2 2 0 012-2z" stroke="#C17EE8" strokeWidth="1.8" fill="rgba(193,126,232,0.1)"/>
-        <path d="M24 8v6h6" stroke="#C17EE8" strokeWidth="1.8" strokeLinejoin="round"/>
-        <path d="M14 22c2-3 4-3 5 0s3 3 5 0" stroke="#C17EE8" strokeWidth="1.5" strokeLinecap="round"/>
-        <path d="M13 27h14" stroke="#C17EE8" strokeWidth="1.3" strokeLinecap="round" strokeDasharray="2 2"/>
-      </svg>
-    ),
-  },
-  {
-    ...pdfCatalog['request-signatures'],
-    color: '#6B7FD7',
-    icon: (
-      <svg viewBox="0 0 40 40" fill="none" width="36" height="36">
-        <path d="M10 8h14l6 6v18a2 2 0 01-2 2H12a2 2 0 01-2-2V10a2 2 0 012-2z" stroke="#6B7FD7" strokeWidth="1.8" fill="rgba(107,127,215,0.1)"/>
-        <path d="M24 8v6h6" stroke="#6B7FD7" strokeWidth="1.8" strokeLinejoin="round"/>
-        <circle cx="28" cy="28" r="7" stroke="#6B7FD7" strokeWidth="1.6" fill="rgba(107,127,215,0.15)"/>
-        <path d="M25 28h6M28 25v6" stroke="#6B7FD7" strokeWidth="1.5" strokeLinecap="round"/>
-      </svg>
-    ),
-  },
-  {
-    ...pdfCatalog['add-signature'],
-    color: '#5BB8F5',
-    icon: (
-      <svg viewBox="0 0 40 40" fill="none" width="36" height="36">
-        <path d="M10 8h14l6 6v18a2 2 0 01-2 2H12a2 2 0 01-2-2V10a2 2 0 012-2z" stroke="#5BB8F5" strokeWidth="1.8" fill="rgba(91,184,245,0.1)"/>
-        <path d="M24 8v6h6" stroke="#5BB8F5" strokeWidth="1.8" strokeLinejoin="round"/>
-        <path d="M14 24c1.5-4 3-4 4 0 1 4 2.5 4 4 0s2.5-4 4 0" stroke="#5BB8F5" strokeWidth="1.6" strokeLinecap="round"/>
-        <path d="M13 29h14" stroke="#5BB8F5" strokeWidth="1.2" strokeLinecap="round"/>
-      </svg>
-    ),
-  },
-  {
-    ...pdfCatalog['esign-template'],
-    color: '#C17EE8',
-    icon: (
-      <svg viewBox="0 0 40 40" fill="none" width="36" height="36">
-        <rect x="8" y="8" width="14" height="18" rx="2" stroke="#C17EE8" strokeWidth="1.8" fill="rgba(193,126,232,0.1)"/>
-        <rect x="16" y="14" width="14" height="18" rx="2" stroke="#C17EE8" strokeWidth="1.8" fill="rgba(193,126,232,0.15)"/>
-        <path d="M20 19h6M20 23h6M20 27h4" stroke="#C17EE8" strokeWidth="1.3" strokeLinecap="round"/>
-      </svg>
-    ),
-  },
-  {
-    ...pdfCatalog['web-form'],
-    color: '#E8526A',
-    icon: (
-      <svg viewBox="0 0 40 40" fill="none" width="36" height="36">
-        <rect x="8" y="12" width="24" height="18" rx="2" stroke="#E8526A" strokeWidth="1.8" fill="rgba(232,82,106,0.1)"/>
-        <path d="M15 20l-4 2 4 2" stroke="#E8526A" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M25 20l4 2-4 2" stroke="#E8526A" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M21 17l-3 8" stroke="#E8526A" strokeWidth="1.6" strokeLinecap="round"/>
-      </svg>
-    ),
-  },
-  {
-    ...pdfCatalog['send-bulk'],
-    color: '#6B7FD7',
-    icon: (
-      <svg viewBox="0 0 40 40" fill="none" width="36" height="36">
-        <path d="M8 14h16l6 6v8a2 2 0 01-2 2H10a2 2 0 01-2-2V16a2 2 0 012-2z" stroke="#6B7FD7" strokeWidth="1.8" fill="rgba(107,127,215,0.1)"/>
-        <path d="M24 14v6h6" stroke="#6B7FD7" strokeWidth="1.8" strokeLinejoin="round"/>
-        <circle cx="14" cy="10" r="3" stroke="#6B7FD7" strokeWidth="1.5" fill="rgba(107,127,215,0.15)"/>
-        <circle cx="22" cy="8" r="3" stroke="#6B7FD7" strokeWidth="1.5" fill="rgba(107,127,215,0.15)"/>
-        <circle cx="30" cy="10" r="3" stroke="#6B7FD7" strokeWidth="1.5" fill="rgba(107,127,215,0.15)"/>
-      </svg>
-    ),
-  },
-  {
-    ...pdfCatalog['esign-branding'],
-    color: '#3FC87A',
-    icon: (
-      <svg viewBox="0 0 40 40" fill="none" width="36" height="36">
-        <rect x="6" y="12" width="24" height="16" rx="2" stroke="#3FC87A" strokeWidth="1.8" fill="rgba(63,200,122,0.1)"/>
-        <path d="M10 20h8M10 24h5" stroke="#3FC87A" strokeWidth="1.4" strokeLinecap="round"/>
-        <circle cx="30" cy="28" r="6" fill="#3FC87A"/>
-        <path d="M28 28h4M30 26v4" stroke="white" strokeWidth="1.5" strokeLinecap="round"/>
-      </svg>
-    ),
-  },
-];
-
 type ToolDef = { id: string; name: string; desc: string; route: string; color: string; icon: React.ReactNode };
 
-// Tools whose pages exist but only show a "coming soon" notice. Keep this in sync as
-// each one ships, so the homepage never presents an unfinished tool as working.
 
-
-const AVAILABLE_TOOL_COUNT = [...EDIT_TOOLS, ...CONVERT_TOOLS, ...ESIGN_TOOLS]
+const EDIT_TOOLS = ALL_EDIT_TOOLS.filter(t => !COMING_SOON.has(t.id));
+const AVAILABLE_TOOL_COUNT = [...EDIT_TOOLS, ...CONVERT_TOOLS]
   .filter((t) => !COMING_SOON.has(t.id)).length;
 
 function ToolCard({ tool }: { tool: ToolDef }) {
-  const soon = COMING_SOON.has(tool.id);
   return (
     <Link href={tool.route} className="tool-card group flex flex-col gap-3 p-5 rounded-lg transition-all duration-150">
       <div className="tool-card-icon w-11 h-11 rounded-lg flex items-center justify-center flex-shrink-0 mb-1">
@@ -389,12 +297,11 @@ function ToolCard({ tool }: { tool: ToolDef }) {
       <div>
         <h3 className="font-semibold text-sm mb-1 flex items-center gap-2" style={{ color: 'var(--text)' }}>
           {tool.name}
-          {soon && <span className="stamp" style={{ fontSize: 10 }}>Soon</span>}
         </h3>
         <p className="text-xs leading-relaxed" style={{ color: 'var(--text-muted)' }}>{tool.desc}</p>
       </div>
-      <p className="text-xs mt-auto font-medium" style={{ color: soon ? 'var(--text-muted)' : 'var(--text)' }}>
-        {soon ? 'Coming soon' : 'Open tool →'}
+      <p className="text-xs mt-auto font-medium" style={{ color: 'var(--text)' }}>
+        Open tool →
       </p>
     </Link>
   );
@@ -424,7 +331,7 @@ export default function HomePage() {
           <div className="max-w-2xl">
             <div className="stamp mb-5">
               <svg width="7" height="7" viewBox="0 0 7 7" fill="currentColor"><circle cx="3.5" cy="3.5" r="3.5"/></svg>
-              100% Free · Anonymous · No watermarks
+              Free tools · No sign-up
             </div>
             <h1 className="font-bold mb-4 leading-tight" style={{ color: 'var(--text)', fontSize: 'clamp(1.8rem, 4vw, 3rem)' }}>
               PDF and image tools<br />
@@ -434,7 +341,7 @@ export default function HomePage() {
               Freenoo offers {AVAILABLE_TOOL_COUNT} professional PDF tools that are completely free to use. You can also <Link href="/image-tools" className="underline">edit images</Link>, remove backgrounds and resize photos without signing up.
             </p>           
             <div className="flex flex-wrap gap-3">
-              <Link href="/merge" className="btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded text-sm font-medium text-white">
+              <Link href="/merge-pdf" className="btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded text-sm font-medium text-white">
                 Get started
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
                   <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
@@ -467,7 +374,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* E-Sign */}
+        {/* Guides */}
         <section id="images">
           <SectionHeader title="Image tools" count={imageTools.length} />
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -480,11 +387,9 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="esign">
-          <SectionHeader title="E-Sign (coming soon)" count={ESIGN_TOOLS.length} />
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {ESIGN_TOOLS.map((t) => <ToolCard key={t.id} tool={t} />)}
-          </div>
+        <section id="guides">
+          <SectionHeader title="Practical guides" count={guides.length} />
+          <GuideLinks />
         </section>
 
         {/* Featured Tech News */}
@@ -580,12 +485,14 @@ export default function HomePage() {
             <img src="/logo.png" alt="Freenoo" style={{ height: '66px', width: 'auto' }} />
           </span>
           {/* <p className="text-xs font-mono" style={{ color: 'var(--text-muted)' }}>
-            Free · Anonymous · Open source
+            A product of Arutech Consultancy Services LLP
           </p> */}
           <p className="text-xs font-mono" style={{ color: 'var(--text-muted)' }}>
-            Free · Anonymous · Open source
+            A product of Arutech Consultancy Services LLP
           </p>
-          <div className="flex items-center gap-4 text-xs" style={{ color: 'var(--text-muted)' }}>
+          <div className="flex flex-wrap items-center gap-4 text-xs" style={{ color: 'var(--text-muted)' }}>
+            <Link href="/about">About</Link>
+            <Link href="/contact">Contact</Link>
             <Link href="/privacy" style={{ color: 'var(--text-muted)' }}>Privacy Policy</Link>
             <Link href="/terms" style={{ color: 'var(--text-muted)' }}>Terms & Conditions</Link>
           </div>

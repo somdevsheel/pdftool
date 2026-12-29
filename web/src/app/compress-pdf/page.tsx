@@ -24,7 +24,7 @@ const faqs = [
 ];
 
 const relatedTools = [
-  { href: '/tools',      label: 'All Converter Tools', desc: 'Compress after converting' },
+  { href: '/#convert',      label: 'All Converter Tools', desc: 'Compress after converting' },
   { href: '/split-pdf',  label: 'Split PDF',            desc: 'Compress large files in sections' },
   { href: '/merge-pdf',  label: 'Merge PDF',            desc: 'Compress after combining' },
 ];

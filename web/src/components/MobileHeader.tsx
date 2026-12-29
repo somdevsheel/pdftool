@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 // const NAV_LINKS = [
 //   ['Edit',      '#edit'],
 //   ['Convert',   '#convert'],
-//   ['E-Sign',    '#esign'],
+//   ['Guides',    '/blog'],
 //   ['Tech News', '/tech-news'],
 // ];
 
@@ -25,7 +25,7 @@ import { usePathname } from 'next/navigation';
 const HOME_NAV = [
   ['Edit',      '#edit'],
   ['Convert',   '#convert'],
-  ['E-Sign',    '#esign'],
+  ['Guides',    '/blog'],
   ['Images', '/image-tools'],
   ['Tech News', '/tech-news'],
 ];
@@ -36,7 +36,7 @@ const TOOL_NAV = [
   ['Compress',    '/compress-pdf'],
   ['Rotate',      '/rotate-pdf'],
   ['JPG→PDF',     '/jpg-to-pdf'],
-  ['Edit',        '/edit-pdf'],
+  ['Guides',      '/blog'],
   ['Images', '/image-tools'],
   ['Tech News',   '/tech-news'],
   ['All tools →', '/'],

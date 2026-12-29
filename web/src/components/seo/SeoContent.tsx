@@ -1,3 +1,4 @@
+import {pdfCatalog, COMING_SOON} from '@/lib/pdfCatalog';
 import Link from 'next/link';
 
 export interface RelatedTool {
@@ -20,6 +21,7 @@ export interface SeoContentProps {
  * Hover effects via scoped <style> injected once on server render.
  */
 export function SeoContent({ heading, body, faqs, relatedTools }: SeoContentProps) {
+  relatedTools = relatedTools.filter(t => !Object.values(pdfCatalog).some(p => p.route === t.href && COMING_SOON.has(p.id)));
   return (
     <>
       {/* Scoped styles — no runtime JS, no CSS import needed */}

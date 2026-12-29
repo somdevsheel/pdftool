@@ -1,3 +1,4 @@
+import { guides } from '@/components/Guides';
 import { imageTools } from '@/components/image-tools/catalog';
 import { MetadataRoute } from 'next';
 
@@ -31,11 +32,8 @@ const PRIMARY: string[] = [
   '/split-pdf',
   '/rotate-pdf',
   '/jpg-to-pdf',
-  '/edit-pdf',
   '/pdf-to-word',
-  '/pdf-ocr',
   '/protect-pdf',
-  '/sign-pdf',
 ];
 
 // ─── Long-tail keyword variants (0.7) ─────────────────────────────────────
@@ -59,15 +57,7 @@ const SUPPORTING: string[] = [
   '/insert',
 ];
 
-// ─── eSign & forms (0.5) ──────────────────────────────────────────────────
-const ESIGN: string[] = [
-  '/add-signature',
-  '/request-signatures',
-  '/esign-template',
-  '/esign-branding',
-  '/web-form',
-  '/send-bulk',
-];
+
 
 // ─── Conversion tools (0.7) ───────────────────────────────────────────────
 const CONVERT: string[] = [
@@ -102,11 +92,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Supporting page-management tools
     ...SUPPORTING.map((p) => entry(p, 0.5, 'monthly')),
 
-    // eSign & forms
-    ...ESIGN.map((p) => entry(p, 0.5, 'monthly')),
 
     // Other pages
     ...OTHER.map((p) => entry(p, 0.5, 'daily')),
+    entry('/about', 0.5),
+    entry('/contact', 0.5),
+    ...guides.map(g => entry('/guides/' + g.slug, 0.7)),
     entry('/privacy', 0.3, 'yearly'),
     entry('/terms', 0.3, 'yearly'),
   ];

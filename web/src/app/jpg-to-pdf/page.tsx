@@ -24,7 +24,7 @@ const faqs = [
 ];
 
 const relatedTools = [
-  { href: '/png-to-pdf', label: 'PNG to PDF', desc: 'convert transparent images' },
+  { href: '/png-to-jpg', label: 'PNG to JPG', desc: 'flatten transparency before conversion' },
   { href: '/pdf-to-jpg', label: 'PDF to JPG', desc: 'reverse conversion' },
   { href: '/compress-pdf', label: 'Compress PDF', desc: 'reduce output file size' },
 ];

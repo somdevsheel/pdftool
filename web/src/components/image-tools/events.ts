@@ -26,6 +26,7 @@ export function imageEvent(
 ) {
   if (!imageTools.some((item) => item.slug === tool)) return;
   try {
+    if (localStorage.getItem("freenoo.analytics") !== "allow") return;
     track(event, { tool, ...properties });
   } catch {
     // Analytics availability must never affect editing or navigation.

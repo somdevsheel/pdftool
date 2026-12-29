@@ -5,7 +5,7 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   alternates: { canonical: absoluteUrl('/privacy') },
   title: 'Privacy Policy',
-  description: 'Privacy Policy for Freenoo — Free Online PDF Tools',
+  description: 'Privacy Policy for Freenoo — PDF and Image Tools',
 };
 
 export default function PrivacyPage() {
@@ -21,12 +21,12 @@ export default function PrivacyPage() {
       <main className="max-w-4xl mx-auto px-6 py-12">
         <div className="mb-8">
           <h1 className="text-3xl font-bold mb-2" style={{ color: 'var(--text)' }}>Privacy Policy</h1>
-          <p className="text-sm" style={{ color: 'var(--text-muted)' }}>Last updated: March 19, 2026</p>
+          <p className="text-sm" style={{ color: 'var(--text-muted)' }}>Last updated: December 29, 2026</p>
         </div>
 
         <div style={{ lineHeight: '1.8' }}>
           <p className="mb-6 text-sm" style={{ color: 'var(--text-muted)' }}>
-            This Privacy Policy describes Our policies and procedures on the collection, use and disclosure of Your information when You use the Service and tells You about Your privacy rights and how the law protects You. We use Your Personal Data to provide and improve the Service. By using the Service, You agree to the collection and use of information in accordance with this Privacy Policy.
+            This Privacy Policy describes Our policies and procedures on the collection, use and disclosure of Your information when You use the Service and tells You about Your privacy rights and how the law protects You. We use Your Personal Data to provide and improve the Service. You can use our tools without accepting optional analytics.
           </p>
 
           <S title="Interpretation and Definitions">
@@ -38,7 +38,7 @@ export default function PrivacyPage() {
               <BL items={[
                 '<strong style="color:#fff">Account</strong> means a unique account created for You to access our Service or parts of our Service.',
                 '<strong style="color:#fff">Affiliate</strong> means an entity that controls, is controlled by, or is under common control with a party, where "control" means ownership of 50% or more of the shares, equity interest or other securities entitled to vote for election of directors or other managing authority.',
-                '<strong style="color:#fff">Company</strong> (referred to as either "the Company", "We", "Us" or "Our" in this Privacy Policy) refers to freenoo.',
+                '<strong style="color:#fff">Company</strong> (referred to as either "the Company", "We", "Us" or "Our" in this Privacy Policy) refers to Arutech Consultancy Services LLP, operator of Freenoo.',
                 '<strong style="color:#fff">Cookies</strong> are small files that are placed on Your computer, mobile device or any other device by a website.',
                 '<strong style="color:#fff">Country</strong> refers to: Uttarakhand, India',
                 '<strong style="color:#fff">Device</strong> means any device that can access the Service such as a computer, a cell phone or a digital tablet.',
@@ -60,19 +60,15 @@ export default function PrivacyPage() {
             <SS title="Usage Data">
               <p className="text-sm mb-3" style={{ color: 'var(--text-muted)' }}>Usage Data is collected automatically when using the Service. Usage Data may include information such as Your Device's Internet Protocol address (e.g. IP address), browser type, browser version, the pages of our Service that You visit, the time and date of Your visit, the time spent on those pages, unique device identifiers and other diagnostic data.</p>
             </SS>
-            <SS title="Tracking Technologies and Cookies">
-              <p className="text-sm mb-2" style={{ color: 'var(--text-muted)' }}>We use Cookies and similar tracking technologies to track the activity on Our Service. The technologies We use may include:</p>
-              <BL items={[
-                '<strong style="color:#fff">Cookies or Browser Cookies.</strong> A cookie is a small file placed on Your Device. You can instruct Your browser to refuse all Cookies.',
-                '<strong style="color:#fff">Web Beacons.</strong> Certain sections of our Service may contain small electronic files known as web beacons that permit the Company to count users who have visited those pages.',
-              ]} />
-              <p className="text-sm mb-2" style={{ color: 'var(--text-muted)' }}>We use both Session and Persistent Cookies for the purposes set out below:</p>
-              <BL items={[
-                '<strong style="color:#fff">Necessary / Essential Cookies</strong> — Essential to provide You with services available through the Website.',
-                '<strong style="color:#fff">Cookies Policy / Notice Acceptance Cookies</strong> — Identify if users have accepted the use of cookies on the Website.',
-                '<strong style="color:#fff">Functionality Cookies</strong> — Allow Us to remember choices You make when You use the Website.',
-              ]} />
-            </SS>
+            <SS title="Files, analytics and advertising">
+ <div className="space-y-4 text-sm" style={{color:'var(--text-soft)'}}>
+ <p>Freenoo is operated by <a className="underline" href="https://arutechconsultancy.com/">Arutech Consultancy Services LLP</a>. Contact hello@arutechconsultancy.com for company enquiries or freenoo@zohomail.in for privacy requests.</p>
+ <p>The image editor processes images in your browser. Background removal downloads a model to your device. PDF tools that need server processing upload documents to our processing service. Only submit files you have permission to use.</p>
+ <p>We save your analytics choice in local storage on this browser. If you allow analytics, we load Google Tag Manager, Google Analytics and Vercel Web Analytics to measure page views, referral sources, device information and tool interactions. Google Analytics may set cookies to recognise returning browsers. Our image tool events use categories such as file type and operation, without file contents, filenames or search text.</p>
+ <p>Choose Cookie settings at the bottom of the page to change your preference. You can also remove stored cookies and site data in your browser. Hosting and security services may still process technical request data such as IP addresses to deliver the site.</p>
+ <p>Google AdSense ads are currently disabled. If enabled, third-party vendors including Google may use cookies to serve ads based on previous visits to Freenoo or other sites. Advertising cookies allow Google and its partners to personalise ads across sites. Analytics consent does not grant advertising consent.</p>
+ <p>See <a className="underline" href="https://policies.google.com/technologies/partner-sites">how Google uses information</a> and <a className="underline" href="https://vercel.com/legal/privacy-policy">Vercel’s privacy policy</a>. Manage personalised advertising in <a className="underline" href="https://myadcenter.google.com/">My Ad Center</a> or opt out with participating networks at <a className="underline" href="https://optout.aboutads.info/">AdChoices</a>.</p>
+ </div></SS>
             <SS title="Use of Your Personal Data">
               <p className="text-sm mb-2" style={{ color: 'var(--text-muted)' }}>The Company may use Personal Data for the following purposes:</p>
               <BL items={[

@@ -1,4 +1,6 @@
 'use client';
+import {GuideLinks} from '@/components/Guides';
+
 import { useState, useEffect, useRef, useCallback } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -100,12 +102,13 @@ export default function BlogPage() {
         <div className="max-w-7xl mx-auto px-6 py-10">
           <div className="flex items-center gap-3 mb-2">
             <span className="text-2xl">📝</span>
-            <h1 className="font-bold text-3xl" style={{ color: 'var(--text)' }}>PDF Blog</h1>
+            <h1 className="font-bold text-3xl" style={{ color: 'var(--text)' }}>PDF and image guides</h1>
           </div>
           <p className="text-sm mb-6" style={{ color: 'var(--text-muted)' }}>
-            Tips, tutorials and how-to guides for working with PDFs.
+            Follow a practical walkthrough, then open the tool with your own file.
           </p>
-          <div className="flex flex-wrap gap-2">
+          <GuideLinks/>
+          {(posts.length > 0 || activeTag !== "All") && <><h2 className="mt-10 mb-4 text-xl font-semibold">More articles</h2><div className="flex flex-wrap gap-2">
             {CATEGORIES.map(cat => (
               <button key={cat} onClick={() => setActiveTag(cat)}
                 className="text-xs px-3 py-1.5 rounded-full font-medium transition-all"
@@ -117,7 +120,7 @@ export default function BlogPage() {
                 {cat}
               </button>
             ))}
-          </div>
+          </div></>}
         </div>
       </div>
 
@@ -172,11 +175,11 @@ export default function BlogPage() {
               </div>
             ))}
           </div>
-        ) : rest.length === 0 && !featured ? (
+        ) : !posts.length && activeTag === "All" ? null : rest.length === 0 && !featured ? (
           <div className="text-center py-20">
             <p className="text-4xl mb-4">📝</p>
-            <p className="text-lg font-medium" style={{ color: 'var(--text)' }}>No posts yet</p>
-            <p className="text-sm mt-2" style={{ color: 'var(--text-muted)' }}>Check back soon for PDF tips and tutorials</p>
+            <p className="text-lg font-medium" style={{ color: 'var(--text)' }}>No additional articles in this category</p>
+            <p className="text-sm mt-2" style={{ color: 'var(--text-muted)' }}>The step-by-step guides above are always available.</p>
           </div>
         ) : (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">

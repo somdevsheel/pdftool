@@ -5,7 +5,7 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   alternates: { canonical: absoluteUrl('/terms') },
   title: 'Terms and Conditions',
-  description: 'Terms and Conditions for Freenoo — Free Online PDF Tools',
+  description: 'Terms and Conditions for Freenoo — PDF and Image Tools',
 };
 
 export default function TermsPage() {
@@ -21,7 +21,7 @@ export default function TermsPage() {
       <main className="max-w-4xl mx-auto px-6 py-12">
         <div className="mb-8">
           <h1 className="text-3xl font-bold mb-2" style={{ color: 'var(--text)' }}>Terms and Conditions</h1>
-          <p className="text-sm" style={{ color: 'var(--text-muted)' }}>Last updated: March 19, 2026</p>
+          <p className="text-sm" style={{ color: 'var(--text-muted)' }}>Last updated: December 29, 2026</p>
         </div>
 
         <div style={{ lineHeight: '1.8' }}>
@@ -38,7 +38,7 @@ export default function TermsPage() {
               <BL items={[
                 '<strong style="color:#fff">Affiliate</strong> means an entity that controls, is controlled by, or is under common control with a party, where "control" means ownership of 50% or more of the shares, equity interest or other securities entitled to vote for election of directors or other managing authority.',
                 '<strong style="color:#fff">Country</strong> refers to: Uttarakhand, India',
-                '<strong style="color:#fff">Company</strong> (referred to as either "the Company", "We", "Us" or "Our" in these Terms and Conditions) refers to freenoo.',
+                '<strong style="color:#fff">Company</strong> (referred to as either "the Company", "We", "Us" or "Our" in these Terms and Conditions) refers to Arutech Consultancy Services LLP, operator of Freenoo.',
                 '<strong style="color:#fff">Device</strong> means any device that can access the Service such as a computer, a cell phone or a digital tablet.',
                 '<strong style="color:#fff">Service</strong> refers to the Website.',
                 '<strong style="color:#fff">Terms and Conditions</strong> (also referred to as "Terms") means these Terms and Conditions which govern Your access to and use of the Service.',

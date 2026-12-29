@@ -4,7 +4,7 @@ import { SeoContent } from '../../components/seo/SeoContent';
 import { JsonLd } from '../../components/seo/JsonLd';
 
 const TITLE       = 'Word to PDF Converter Online Free | DOC to PDF';
-const DESCRIPTION = 'Convert any Word document to a high-quality PDF in seconds with Freenoo. Our Word to PDF tool keeps your fonts, spacing, images, and page layout exactly as in the original DOC or DOCX file.';
+const DESCRIPTION = 'Convert any Word document to a high-quality PDF in seconds with Freenoo. Upload a DOC or DOCX file and check the resulting PDF before sharing.';
 const CANONICAL   = 'https://www.freenoo.com/word-to-pdf';
 
 export const metadata: Metadata = {
@@ -15,10 +15,10 @@ export const metadata: Metadata = {
 
 const faqs = [
   { q: 'Is Freenoo Word to PDF converter free?', a: 'Yes, 100% free with unlimited conversions and no watermarks.' },
-  { q: 'Will my formatting change?', a: 'No, Freenoo preserves fonts, spacing, tables, and images exactly like your original Word file.' },
+  { q: 'Will my formatting change?', a: 'Fonts can be substituted during conversion. Check page breaks, table widths and the last line on each page.' },
   { q: 'Can I convert DOCX to PDF on mobile?', a: 'Yes, works in any browser on Android, iOS, Windows, or Mac without software installation.' },
   { q: 'Does it support bulk Word to PDF conversion?', a: 'Convert multiple documents quickly by processing them one after another or opening multiple tabs.' },
-  { q: 'Is my document safe?', a: 'Files are encrypted in transit and auto-deleted after about 1 hour—no storage, no third-party access.' },
+  { q: 'Is my document safe?', a: 'Files are encrypted in transit and auto-deleted after about 1 hour—avoid uploading confidential documents without permission.' },
   { q: 'Can I convert without Microsoft Word installed?', a: 'Yes, entirely online—no Office software required.' },
 ];
 
@@ -29,7 +29,7 @@ const relatedTools = [
 ];
 
 const body = [
-  'Convert any Word document to a high-quality PDF in seconds with Freenoo. Our Word to PDF tool keeps your fonts, spacing, images, and page layout exactly as in the original DOC or DOCX file.',
+  'Convert any Word document to a high-quality PDF in seconds with Freenoo. Upload a DOC or DOCX file and check the resulting PDF before sharing.',
   <strong>Why use Freenoo Word to PDF?</strong>,
   'One-click DOC/DOCX to PDF conversion',
   'Preserves tables, charts, bullet points, and merged cells',

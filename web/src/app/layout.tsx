@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
-import { Analytics } from '@vercel/analytics/next';
+import PrivacyControls from '@/components/PrivacyControls';
+import { publisherId } from '@/lib/adsConfig';
 import { SITE_URL, SITE_NAME } from '@/lib/seo';
 import '../styles/globals.css';
 
@@ -69,8 +70,9 @@ function OrganizationJsonLd() {
     '@type': 'Organization',
     name: SITE_NAME,
     url: SITE_URL,
-    description: 'Free Online PDF — merge, split, compress, rotate, edit, and convert PDFs.',
-    sameAs: [],
+    description: 'Free online PDF and image tools from Arutech Consultancy Services LLP.',
+    parentOrganization: { '@type': 'Organization', name:'Arutech Consultancy Services LLP',url:'https://arutechconsultancy.com/' },
+    email: 'freenoo@zohomail.in',
   };
   return (
     <script
@@ -80,22 +82,15 @@ function OrganizationJsonLd() {
   );
 }
 
-/** WebSite schema — enables Google Sitelinks Searchbox eligibility */
+/** WebSite schema */
 function WebSiteJsonLd() {
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: SITE_NAME,
     url: SITE_URL,
-    description: 'Free Online PDF: merge, split, compress, rotate, edit and convert.',
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: {
-        '@type': 'EntryPoint',
-        urlTemplate: `${SITE_URL}/?q={search_term_string}`,
-      },
-      'query-input': 'required name=search_term_string',
-    },
+    description: 'Free online PDF and image tools for converting documents, resizing photos and preparing uploads.',
+
   };
   return (
     <script
@@ -114,44 +109,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
 
-         {/* Google Tag Manager */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-            'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-            })(window,document,'script','dataLayer','GTM-539QGNDM');`,
-                      }}
-        />
-
-        {/* Google Analytics */}
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-VB17887Q0D" />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', 'G-VB17887Q0D');
-            `,
-          }}
-        />
+        {publisherId && <meta name="google-adsense-account" content={'ca-' + publisherId} />}
       </head>
       <body>
-        {/* Google Tag Manager (noscript) */}
-        <noscript>
-          <iframe
-            src="https://www.googletagmanager.com/ns.html?id=GTM-539QGNDM"
-            height="0"
-            width="0"
-            style={{ display: 'none', visibility: 'hidden' }}
-          />
-        </noscript>
-
         {children}
-        </body>
-      <Analytics />
+        <PrivacyControls />
+      </body>
     </html>
   );
 }
