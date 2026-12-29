@@ -1,3 +1,4 @@
+import { imageTools } from '@/components/image-tools/catalog';
 import { MetadataRoute } from 'next';
 
 const BASE_URL = 'https://www.freenoo.com';
@@ -22,6 +23,8 @@ function entry(url: string, priority: number, freq: Freq = 'monthly'): MetadataR
 
 // ─── Primary tool pages (0.9) ─────────────────────────────────────────────
 const PRIMARY: string[] = [
+  '/image-tools',
+  ...imageTools.map(t => '/' + t.slug),
   '/merge-pdf',
   '/compress-pdf',
   '/split-pdf',

@@ -1,3 +1,4 @@
+import { imageTools } from '@/components/image-tools/catalog';
 import Link from 'next/link';
 import { TopAd } from '../components/ads/TopAd';
 import { BottomAd } from '../components/ads/BottomAd';
@@ -567,6 +568,18 @@ export default function HomePage() {
         </section>
 
         {/* E-Sign */}
+        <section id="images">
+          <SectionHeader title="Image tools" count={imageTools.length} />
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {imageTools.map(t => <Link key={t.slug} prefetch={false} href={'/'+t.slug} className="tool-card rounded-lg p-5">
+              <span className="tool-card-icon inline-flex w-11 h-11 rounded-lg items-center justify-center font-semibold">{t.symbol}</span>
+              <h3 className="text-sm font-semibold mt-3 mb-1">{t.name}</h3>
+              <p className="text-xs leading-relaxed" style={{color:'var(--text-muted)'}}>{t.desc}</p>
+            </Link>)}
+            <Link className="tool-card rounded-lg p-5 font-semibold" href="/image-tools">All image tools →</Link>
+          </div>
+        </section>
+
         <section id="esign">
           <SectionHeader title="E-Sign (coming soon)" count={ESIGN_TOOLS.length} />
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
