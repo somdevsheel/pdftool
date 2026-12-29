@@ -1,12 +1,13 @@
 import MobileHeader from "@/components/MobileHeader";
 import Link from "next/link";
 import { imageTools } from "@/components/image-tools/catalog";
-export const metadata = {
-  title: "Image tools | Freenoo",
+import { buildToolMetadata } from "@/lib/seo";
+export const metadata = buildToolMetadata({
+  path: "/image-tools",
+  title: "Free Online Image Tools – Resize, Compress and Edit",
   description:
-    "Resize, compress, crop and convert photos or replace their backgrounds.",
-  alternates: { canonical: "https://www.freenoo.com/image-tools" },
-};
+    "Resize and compress photos, remove or change backgrounds, set DPI, crop pictures and convert between JPG and PNG. All nine tools run in your browser.",
+});
 
 export default function Page() {
   return (

@@ -1,12 +1,14 @@
+import { Guide } from "@/components/image-tools/Guide";
 import MobileHeader from "@/components/MobileHeader";
 import Editor from "@/components/image-tools/Editor";
 import { imageTools } from "@/components/image-tools/catalog";
-export const metadata = {
-  title: "Remove background | Freenoo",
+import { buildToolMetadata } from "@/lib/seo";
+export const metadata = buildToolMetadata({
+  path: "/remove-background",
+  title: "Free Background Remover – Transparent PNG Online",
   description:
-    "Upload a photo to cut out the subject and download a transparent PNG.",
-  alternates: { canonical: "https://www.freenoo.com/remove-background" },
-};
+    "Remove a photo background automatically in your browser. Preview the cutout, restore the original or save the subject as a transparent PNG.",
+});
 
 export default function Page() {
   const tool = imageTools.find((t) => t.slug === "remove-background")!;
@@ -14,6 +16,12 @@ export default function Page() {
     <>
       <MobileHeader />
       <Editor key={tool.slug} tool={tool} />
+      <Guide
+        slug={tool.slug}
+        heading="How to keep the background transparent"
+        tip="Choose a photo with a clear subject. After processing, the checkerboard shows transparent areas. Check hair and fine edges before downloading as PNG. A JPG will fill transparent areas with white."
+        related={["change-background", "crop-image"]}
+      />
     </>
   );
 }

@@ -4,21 +4,10 @@ import { TopAd } from '../components/ads/TopAd';
 import { BottomAd } from '../components/ads/BottomAd';
 import FeaturedNewsSection from '@/components/FeaturedNewsSection';
 import MobileHeader from '@/components/MobileHeader';
-import type { Metadata } from 'next';
 import Image from 'next/image';
 
-export const metadata: Metadata = {
-  title: 'Freenoo - Online PDF Tools Free | Convert, Edit, Sign PDFs',
-  description:
-    'Every PDF tool in one place. Convert PDF to Word, Image to PDF, merge, compress and edit — 100% free, no watermarks, no login. From Bharat to the World.',
-  alternates: { canonical: 'https://www.freenoo.com' },
-  openGraph: {
-    title: 'Freenoo — Free Online PDF',
-    description: 'Merge, split, compress, rotate, convert and sign PDFs online for free. No signup required.',
-    url: 'https://www.freenoo.com',
-    type: 'website',
-  },
-};
+import { buildToolMetadata } from '@/lib/seo';
+export const metadata = buildToolMetadata({"path":"/","title":"Freenoo: Free Online PDF and Image Tools","description":"Merge, split, compress and convert PDFs online. Resize images, remove backgrounds and convert JPG and PNG files for free, with no signup."});
 
 /* ─────────────────────────────────────────────────────────────
    EDIT section — all tools that work on an existing PDF
@@ -527,11 +516,11 @@ export default function HomePage() {
               100% Free · Anonymous · No watermarks
             </div>
             <h1 className="font-bold mb-4 leading-tight" style={{ color: 'var(--text)', fontSize: 'clamp(1.8rem, 4vw, 3rem)' }}>
-              Every PDF tool<br />
+              PDF and image tools<br />
               <span style={{ color: 'var(--accent)' }}>in one place.</span>
             </h1>
             <p className="text-base mb-8 max-w-xl" style={{ color: 'var(--text-muted)' }}>
-              Freenoo offers {AVAILABLE_TOOL_COUNT} professional PDF tools that are completely free to use. You can convert, edit, compress and merge PDFs easily, with no registration and no watermarks.
+              Freenoo offers {AVAILABLE_TOOL_COUNT} professional PDF tools that are completely free to use. You can also <Link href="/image-tools" className="underline">edit images</Link>, remove backgrounds and resize photos without signing up.
             </p>           
             <div className="flex flex-wrap gap-3">
               <Link href="/merge" className="btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded text-sm font-medium text-white">
