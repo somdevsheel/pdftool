@@ -75,7 +75,7 @@ function TabBar({ state, descriptors, navigation }: any) {
 
 function HomeTabs() {
   return (
-    <Tab.Navigator tabBar={props => <TabBar {...props} />} screenOptions={{ headerShown: false }}>
+    <Tab.Navigator initialRouteName="Home" tabBar={props => <TabBar {...props} />} screenOptions={{ headerShown: false }}>
       <Tab.Screen name="Home" component={HomeScreen} />
       <Tab.Screen name="Files" component={FilesScreen} />
       <Tab.Screen name="Tools" component={ToolsScreen} />
@@ -128,7 +128,7 @@ export function Navigation() {
 
   return (
     <NavigationContainer ref={navigationRef} theme={navTheme} onReady={() => setIsReady(true)}>
-      <Stack.Navigator screenOptions={{
+      <Stack.Navigator initialRouteName="Main" screenOptions={{
         headerStyle: { backgroundColor: theme.surface },
         headerTintColor: theme.text,
         headerTitleStyle: { fontWeight: '700' },

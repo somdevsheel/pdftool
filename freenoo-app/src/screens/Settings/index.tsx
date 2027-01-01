@@ -52,7 +52,7 @@ const SETTINGS_SECTIONS: { title: string; items: SettingItem[] }[] = [
   {
     title: 'About',
     items: [
-      { id: 'appVersion', icon: { name: 'phone-portrait-outline' }, label: 'App Version', sub: '1.1.0', disabled: true },
+      { id: 'appVersion', icon: { name: 'phone-portrait-outline' }, label: 'App Version', sub: '1.1.1', disabled: true },
       { id: 'adPrivacy', icon: { name: 'shield-outline' }, label: 'Ad privacy choices', sub: 'Manage consent and opt-out preferences' },
       { id: 'privacy', icon: { name: 'lock-closed-outline' }, label: 'Privacy Policy', sub: 'freenoo.com/privacy' },
       { id: 'terms', icon: { name: 'document-text-outline' }, label: 'Terms of Service', sub: 'freenoo.com/terms' },
