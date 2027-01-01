@@ -1,3 +1,4 @@
+import { HomeBanner } from '../../ads';
 import React, { useRef } from 'react';
 import {
   View, Text, ScrollView, StyleSheet,
@@ -100,6 +101,7 @@ export function HomeScreen({ navigation }: any) {
           </View>
         </View>
 
+        <HomeBanner />
         <View style={{ height: 100 }} />
       </Animated.ScrollView>
     </View>

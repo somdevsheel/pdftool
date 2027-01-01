@@ -74,3 +74,10 @@ All tools connect to `https://api.freenoo.com/api/v1`
 - cd android && ./gradlew assembleDebug
 - cd android && ./gradlew assembleRelease
 ```
+## Android advertising
+
+FreeNoo uses one Home banner. Android reads the AdMob app ID and delayed measurement setting from the top-level react-native-google-mobile-ads entry in app.json. Keep the Android module and fallback on the same .tsx extension so Metro selects the platform implementation. The iOS target excludes this native dependency.
+
+Run `node --test tests/ads.test.cjs` and `npx tsc --noEmit`. Use a native Android debug build with Metro for device tests. Expo Go lacks the native SDK. Debug builds use Google's test banner. Release builds use FreeNoo's production unit.
+
+Before a Play rollout, check the ads declaration, Data safety answers and privacy policy against the SDK configuration. Test both regional messages on a registered test device, including Settings > Ad privacy choices when required. Verify that a failed consent update leaves Home usable without ads.

@@ -1,3 +1,4 @@
+import { showPrivacyOptions, usePrivacyOptions } from '../../ads';
 import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Switch, Alert, Linking } from 'react-native';
 import { useTheme } from '../../theme/useTheme';
@@ -52,6 +53,7 @@ const SETTINGS_SECTIONS: { title: string; items: SettingItem[] }[] = [
     title: 'About',
     items: [
       { id: 'appVersion', icon: { name: 'phone-portrait-outline' }, label: 'App Version', sub: '1.0.0', disabled: true },
+      { id: 'adPrivacy', icon: { name: 'shield-outline' }, label: 'Ad privacy choices', sub: 'Manage consent and opt-out preferences' },
       { id: 'privacy', icon: { name: 'lock-closed-outline' }, label: 'Privacy Policy', sub: 'freenoo.com/privacy' },
       { id: 'terms', icon: { name: 'document-text-outline' }, label: 'Terms of Service', sub: 'freenoo.com/terms' },
       { id: 'rateApp', icon: { name: 'star-outline' }, label: 'Rate App', sub: 'Help us improve' },
@@ -60,6 +62,7 @@ const SETTINGS_SECTIONS: { title: string; items: SettingItem[] }[] = [
 ];
 
 export function SettingsScreen({ navigation }: any) {
+  const privacyRequired = usePrivacyOptions();
   const theme = useTheme();
   const styles = makeStyles(theme);
   const notificationsEnabled = useAppStore(s => s.notificationsEnabled);
@@ -106,6 +109,9 @@ export function SettingsScreen({ navigation }: any) {
       case 'clearFiles':
         handleClearFiles();
         return;
+      case 'adPrivacy':
+        void showPrivacyOptions();
+        return;
       case 'privacy':
         Linking.openURL(PRIVACY_URL);
         return;
@@ -151,6 +157,7 @@ export function SettingsScreen({ navigation }: any) {
             <Text style={styles.sectionTitle}>{section.title}</Text>
             <View style={styles.sectionCard}>
               {section.items.map((item, i) => {
+                if (item.id === 'adPrivacy' && !privacyRequired) return null;
                 const sub = item.id === 'dataUsage' ? dataUsageLabel
                   : item.id === 'darkMode' ? (themeMode === 'dark' ? 'Dark' : 'Light (yellowish white)')
                   : item.sub;
