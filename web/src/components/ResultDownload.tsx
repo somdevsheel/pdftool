@@ -1,5 +1,6 @@
 'use client';
 
+import { AppSuggestion } from './AndroidPromo';
 import clsx from 'clsx';
 import { getDownloadUrl } from '../lib/jobsClient';
 
@@ -23,7 +24,7 @@ export function ResultDownload({
   const downloadUrl = getDownloadUrl(jobId);
 
   return (
-    <div className={clsx(
+    <div data-pdf-result className={clsx(
       'flex flex-col items-center gap-6 py-10 text-center',
       'animate-fade-up opacity-0',
       className,
@@ -88,6 +89,7 @@ export function ResultDownload({
           Process another file
         </button>
       )}
+      <AppSuggestion result />
     </div>
   );
 }

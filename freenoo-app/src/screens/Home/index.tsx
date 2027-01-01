@@ -1,7 +1,7 @@
 import { HomeBanner } from '../../ads';
 import React, { useRef } from 'react';
 import {
-  View, Text, ScrollView, StyleSheet,
+  Platform, View, Text, ScrollView, StyleSheet,
   TouchableOpacity, FlatList, Animated,
 } from 'react-native';
 import { useTheme } from '../../theme/useTheme';
@@ -55,6 +55,19 @@ export function HomeScreen({ navigation }: any) {
             ))}
           </View>
         </View>
+
+        {Platform.OS === 'android' && (
+          <TouchableOpacity onPress={() => navigation.navigate('Prep')}
+            style={{ marginHorizontal: 16, marginTop: 18, backgroundColor: theme.accentSoft, padding: 16,
+              borderRadius: 18, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+            <Icon name="id-card-outline" size={28} color={theme.accent} />
+            <View style={{ flex: 1 }}>
+              <Text style={{ fontWeight: '700', fontSize: 16, color: theme.text }}>Prepare an application</Text>
+              <Text style={{ color: theme.textSoft, marginTop: 4, fontSize: 13 }}>Resize photos, signatures and PDFs</Text>
+            </View>
+            <Icon name="arrow-forward" size={20} color={theme.accent} />
+          </TouchableOpacity>
+        )}
 
         {/* Quick Actions */}
         <View style={styles.section}>

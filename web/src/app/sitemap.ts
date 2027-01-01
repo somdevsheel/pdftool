@@ -25,6 +25,7 @@ function entry(url: string, priority: number, freq: Freq = 'monthly'): MetadataR
 
 // ─── Primary tool pages (0.9) ─────────────────────────────────────────────
 const PRIMARY: string[] = [
+  '/android-app',
   '/image-tools',
   ...imageTools.map(t => '/' + t.slug),
   '/merge-pdf',

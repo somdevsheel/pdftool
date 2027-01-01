@@ -1,3 +1,4 @@
+import { AndroidBanner, PlayLink } from '@/components/AndroidPromo';
 import { guides, GuideLinks } from '@/components/Guides';
 import { pdfCatalog, COMING_SOON } from '@/lib/pdfCatalog';
 import { imageTools } from '@/components/image-tools/catalog';
@@ -324,6 +325,7 @@ export default function HomePage() {
 
       {/* Header */}
       <MobileHeader />
+      <AndroidBanner />
 
       {/* Hero */}
       <section style={{ background: 'var(--surface)', borderBottom: '1px solid var(--border)' }}>
@@ -441,17 +443,14 @@ export default function HomePage() {
               Our Android app is now live on Google Play and the Indus Appstore — scan, merge, split, and convert PDFs on the go.
             </p>
             <div className="flex flex-wrap items-center gap-3">
-              <a
-                href="https://play.google.com/store/apps/details?id=com.freenoo.app&pcampaignid=web_share"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <PlayLink source="home">
                 <img
                   alt="Get it on Google Play"
                   src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png"
                   style={{ height: '48px', width: 'auto' }}
                 />
-              </a>
+              </PlayLink>
+              <Link className="underline text-sm" href="/android-app">Android features &amp; QR code</Link>
               <a href="https://indusapp.store/w4qowwp6" target="_blank" rel="noopener noreferrer">
                 <img
                   alt="Get it on Indus Appstore"

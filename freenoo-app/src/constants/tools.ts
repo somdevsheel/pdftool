@@ -1,3 +1,4 @@
+import { Platform } from 'react-native';
 import { Tool } from '../types';
 import { ENDPOINTS } from '../api/endpoints';
 
@@ -21,11 +22,22 @@ export const TOOLS: Tool[] = [
   { id: 'sign',        name: 'Sign PDF',        desc: 'Add signature (coming soon)',   icon: { name: 'create-outline' },     color: '#8B4DFF', category: 'Security Tools',   endpoint: '',                    inputType: 'pdf',         outputExt: 'pdf',   disabled: true },
 ];
 
+if (Platform.OS === 'android') {
+  const common = { category: 'Applications', screen: 'Prep', endpoint: '' };
+  TOOLS.push(
+    { ...common, id: 'resize', name: 'Resize image', desc: 'Compress photos by KB and pixels', icon: { name: 'resize-outline' }, color: '#4DFFDB', inputType: 'image', outputExt: 'jpg' },
+    { ...common, id: 'photo', name: 'Exam photo', desc: 'Passport photo or 20-50 KB JPG', icon: { name: 'person-outline' }, color: '#FF876A', inputType: 'image', outputExt: 'jpg' },
+    { ...common, id: 'signature', name: 'Signature', desc: 'Resize a signature to 10-20 KB', icon: { name: 'pencil-outline' }, color: '#B199FF', inputType: 'image', outputExt: 'jpg' },
+    { ...common, id: 'scan', name: 'Exam PDF', desc: 'Compress scans to 100 or 200 KB', icon: { name: 'document-outline' }, color: '#FFD74D', inputType: 'pdf', outputExt: 'pdf' },
+  );
+}
+
 export const TOOL_CATEGORIES = [
   'All',
   'PDF Tools',
   'Conversion Tools',
   'Security Tools',
+  ...(Platform.OS === 'android' ? ['Applications'] : []),
 ];
 
 export const FEATURED_TOOLS = TOOLS.slice(0, 8);

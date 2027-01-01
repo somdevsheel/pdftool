@@ -1,3 +1,4 @@
+import { AndroidBanner, AppSuggestion } from './AndroidPromo';
 import { ReactNode } from 'react';
 import ToolContentSection from './ToolContentSection';
 import FeaturedNewsSection from './FeaturedNewsSection';
@@ -34,6 +35,7 @@ export function ToolLayout({
 
       {/* Header */}
       <MobileHeader />
+      <AndroidBanner />
 
       {/* Tool header */}
       <div style={{ background: 'var(--surface)', borderBottom: '1px solid var(--border)' }}>
@@ -52,9 +54,10 @@ export function ToolLayout({
       {/* Main content */}
       <div className="flex-1 max-w-6xl mx-auto w-full px-6 py-8">
         <div className="flex gap-8">
-          <main className="flex-1 min-w-0 page-enter">
+          <main className="flex-1 min-w-0 page-enter [&:has([data-pdf-result])_.tool-app-link]:hidden">
             {children}
             {toolTag && <ToolContentSection tag={toolTag} toolTitle={toolTitle || title} />}
+            <AppSuggestion />
             <FeaturedNewsSection />
           </main>
           <aside className="hidden xl:block w-60 flex-shrink-0">
