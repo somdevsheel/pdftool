@@ -28,7 +28,7 @@ class UploadPrep(private val ctx: ReactApplicationContext) : ReactContextBaseJav
   }
 
   @ReactMethod
-  fun prepare(uri: String, pdf: Boolean, width: Int, height: Int, crop: Boolean, kb: Int, promise: Promise) {
+  fun prepare(uri: String, pdf: Boolean, width: Int, height: Int, crop: Boolean, kb: Int, dpi: Int, promise: Promise) {
     worker.execute {
       var output: File? = null
       try {
@@ -38,7 +38,7 @@ class UploadPrep(private val ctx: ReactApplicationContext) : ReactContextBaseJav
         val file = File.createTempFile("upload-", if (pdf) ".pdf" else ".jpg", ctx.cacheDir)
         output = file
         val limit = kb * 1000
-        if (pdf) shrinkPdf(input, file, limit) else resize(input, file, width, height, crop, limit)
+        if (pdf) shrinkPdf(input, file, limit) else resize(input, file, width, height, crop, limit, dpi)
         check(file.length() in 1L..limit.toLong()) { "Try a larger file limit." }
         promise.resolve(Uri.fromFile(file).toString())
       } catch (e: Exception) {
@@ -48,7 +48,8 @@ class UploadPrep(private val ctx: ReactApplicationContext) : ReactContextBaseJav
     }
   }
 
-  private fun resize(input: File, file: File, w: Int, h: Int, crop: Boolean, limit: Int) {
+  private fun resize(input: File, file: File, w: Int, h: Int, crop: Boolean, limit: Int, dpi: Int) {
+    require(dpi in 0..65535)
     require(w in 1..3000 && h in 1..3000 && w*h <= 6000000)
     val opts = BitmapFactory.Options().apply { inJustDecodeBounds = true }
     BitmapFactory.decodeFile(input.path, opts)
@@ -76,18 +77,54 @@ class UploadPrep(private val ctx: ReactApplicationContext) : ReactContextBaseJav
     try {
       var low = 15
       var high = 98
+      var metadataBytes: Long? = if (dpi == 0) 0L else null
       var best: ByteArray? = null
       while (low <= high) {
         val quality = (low+high)/2
         val bytes = ByteArrayOutputStream()
         check(target.compress(Bitmap.CompressFormat.JPEG,quality,bytes))
-        if (bytes.size() <= limit) {
+        // Only the compressed pixel data varies with quality.
+        if (metadataBytes == null && bytes.size() <= limit) {
+          file.writeBytes(bytes.toByteArray())
+          setPrintDensity(file, dpi)
+          metadataBytes = file.length() - bytes.size()
+        }
+        if (bytes.size() + (metadataBytes ?: 0L) <= limit) {
           best = bytes.toByteArray()
           low = quality+1
         } else high = quality-1
       }
       file.writeBytes(checkNotNull(best) { "Reduce the dimensions or increase the KB limit." })
+      if (dpi > 0) setPrintDensity(file, dpi)
     } finally { target.recycle() }
+  }
+
+  private fun setPrintDensity(file: File, dpi: Int) {
+    ExifInterface(file).apply {
+      setAttribute(ExifInterface.TAG_RESOLUTION_UNIT, "2")
+      setAttribute(ExifInterface.TAG_X_RESOLUTION, "$dpi/1")
+      setAttribute(ExifInterface.TAG_Y_RESOLUTION, "$dpi/1")
+      saveAttributes()
+    }
+    // Readers may prefer the encoder's JFIF density over EXIF.
+    java.io.RandomAccessFile(file, "rw").use { out ->
+      out.seek(2)
+      while (out.filePointer < out.length()) {
+        val marker = out.readUnsignedShort()
+        if (marker !in 0xffe0..0xffef) break
+        val start = out.filePointer
+        val size = out.readUnsignedShort()
+        require(size >= 2)
+        if (marker == 0xffe0 && size >= 16 && out.readInt() == 0x4a464946) {
+          out.seek(start + 9)
+          out.writeByte(1)
+          out.writeShort(dpi)
+          out.writeShort(dpi)
+          break
+        }
+        out.seek(start + size)
+      }
+    }
   }
 
   // This opt-in path is for scanned application documents only. Keep the ordinary compressor intact.

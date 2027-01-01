@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { View, ScrollView, Text, TextInput, TouchableOpacity, Image, NativeModules, Alert } from 'react-native';
 import * as Picker from 'expo-document-picker';
 import * as FS from 'expo-file-system/legacy';
@@ -20,6 +21,7 @@ export function PrepScreen({ route, navigation }: any) {
   const [width, setWidth] = useState(mode.w);
   const [height, setHeight] = useState(mode.h);
   const [kb, setKb] = useState(String(mode.limits[0]));
+  const [dpi, setDpi] = useState('');
   const [crop, setCrop] = useState(mode.id === 'photo');
   const [asset, setAsset] = useState<Picker.DocumentPickerAsset>();
   const [result, setResult] = useState<{uri: string; size: number}>();
@@ -33,6 +35,7 @@ export function PrepScreen({ route, navigation }: any) {
     if (pdf !== (next.id === 'scan')) setAsset(undefined);
     setMode(next); setResult(undefined); setWidth(next.w); setHeight(next.h);
     setKb(String(next.limits[0])); setCrop(next.id === 'photo');
+    setDpi('');
   }
   async function pick() {
     try {
@@ -45,9 +48,11 @@ export function PrepScreen({ route, navigation }: any) {
     if (!/^\d+$/.test(kb) || +kb < 1 || +kb > 10000) return Alert.alert('Enter a limit from 1 to 10,000 KB.');
     if (!pdf && (![width,height].every(n => /^\d+$/.test(n) && +n >= 1 && +n <= 3000) || +width * +height > 6000000))
       return Alert.alert('Use 1–3,000 pixels per side and at most 6 megapixels.');
+    if (!pdf && dpi && (!/^\d+$/.test(dpi) || +dpi < 1 || +dpi > 65535))
+      return Alert.alert('Enter a whole number from 1 to 65,535 DPI or leave it blank.');
     setBusy(true); setResult(undefined);
     try {
-      const uri = await NativeModules.UploadPrep.prepare(asset.uri, pdf, +width, +height, crop, +kb);
+      const uri = await NativeModules.UploadPrep.prepare(asset.uri, pdf, +width, +height, crop, +kb, pdf ? 0 : +dpi);
       const info = await FS.getInfoAsync(uri);
       if (!info.exists || !info.size || info.size > +kb*1000) throw Error('Try a larger size limit.');
       setResult({ uri, size: info.size });
@@ -68,7 +73,8 @@ export function PrepScreen({ route, navigation }: any) {
       <Text style={{color: active ? t.accent : t.textSoft, fontWeight: '700', fontSize: 13}}>{label}</Text>
     </TouchableOpacity>;
   }
-  return <ScrollView style={{backgroundColor: t.bg}} keyboardShouldPersistTaps="handled" contentContainerStyle={{padding:16,paddingBottom:64}}>
+  return <SafeAreaView edges={['left','right','bottom']} style={{flex:1,backgroundColor:t.bg}}>
+    <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{padding:16,paddingBottom:24}}>
     <View pointerEvents={busy ? 'none' : 'auto'} style={{gap:16}}>
       <Text style={{...title, fontSize:26}}>Application files</Text>
       <View style={row}>{modes.map(m => <TouchableOpacity key={m.id} accessibilityRole="button" accessibilityState={{selected:m===mode}}
@@ -91,6 +97,11 @@ export function PrepScreen({ route, navigation }: any) {
           {!pdf && field('Height (px)',height,setHeight)}
           {field('Max KB',kb,setKb)}
         </View>
+        {!pdf && <View style={{...row,alignItems:'flex-end'}}>
+          {field('DPI (optional)',dpi,setDpi)}
+          {[72,150,300].map(n => pill(n+' DPI', +dpi===n, () => {setDpi(+dpi===n?'':String(n));setResult(undefined);}))}
+        </View>}
+        {!pdf && <Text style={muted}>DPI sets print size without changing pixel dimensions.</Text>}
         {!pdf && <View style={row}>{[false,true].map(c => pill(c?'Centre crop':'Fit on white',crop===c,()=>{setCrop(c);setResult(undefined);} ))}</View>}
         <Text style={muted}>{pdf ? 'Large PDFs are flattened into images. Text search, forms and digital signatures may be lost. Keep your original.' :
           mode.id==='photo' ? 'Passport-style portrait preset. Centre crop trims the edges.' :
@@ -99,7 +110,7 @@ export function PrepScreen({ route, navigation }: any) {
       {!result ? <TouchableOpacity onPress={prepare} style={{backgroundColor:'#CE392D',borderRadius:14,padding:16,alignItems:'center'}}>
         <Text style={{...title,color:'#fff'}}>{busy?'Preparing…':asset?'Prepare file':pdf?'Select PDF':'Select image'}</Text>
       </TouchableOpacity> : <View style={panel}>
-        <Text style={title}>{pdf?'PDF':width+' × '+height+' JPG'} · {(result.size/1000).toFixed(2)} KB</Text>
+        <Text style={title}>{pdf?'PDF':width+' × '+height+' JPG'}{!pdf && dpi ? ' · '+Number(dpi)+' DPI' : ''} · {(result.size/1000).toFixed(2)} KB</Text>
         {mode.min>0 && result.size < mode.min*1000 && <Text style={muted}>Below {mode.min} KB. Check the minimum allowed by your portal before uploading.</Text>}
         {pdf ? <TouchableOpacity onPress={()=>navigation.navigate('PdfPreviewScreen',{uri:result.uri,fileName:'Application.pdf'})}><Text style={title}>Review PDF →</Text></TouchableOpacity> :
           <Image source={{uri:result.uri}} style={{width:'100%',height:200}} resizeMode="contain"/>}
@@ -110,5 +121,6 @@ export function PrepScreen({ route, navigation }: any) {
         </View>
       </View>}
     </View>
-  </ScrollView>;
+    </ScrollView>
+  </SafeAreaView>;
 }
