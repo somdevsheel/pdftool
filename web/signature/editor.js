@@ -87,10 +87,73 @@ async function changePage(by) {
 $('prev').onclick = () => changePage(-1);
 $('next').onclick = () => changePage(1);
 
+let photo, contrast;
 function clearPad() {
+  photo = contrast = null;
+  $('cleanup').hidden = true;
+  pad.classList.remove('photo');
   ink.clearRect(0,0,pad.width,pad.height);
   error('');
 }
+// Estimate the paper colour around each pixel. Interpolating tile percentiles
+// follows gradual shadows without treating pen strokes as the background.
+function estimateInk({data,width,height}) {
+  const tile=48, cols=Math.ceil(width/tile), rows=Math.ceil(height/tile);
+  const paper=new Float32Array(cols*rows*3);
+  const result=new Float32Array(width*height);
+  const histogram=new Uint32Array(768);
+  for(let row=0;row<rows;row++) for(let col=0;col<cols;col++) {
+    histogram.fill(0);
+    let count=0;
+    for(let y=row*tile;y<Math.min(height,(row+1)*tile);y++) {
+      for(let x=col*tile;x<Math.min(width,(col+1)*tile);x++) {
+        const i=4*(y*width+x);
+        if(data[i+3]<220) continue;
+        for(let c=0;c<3;c++) histogram[c*256+data[i+c]]++;
+        count++;
+      }
+    }
+    for(let c=0;c<3;c++) {
+      let shade=255, target=count*.22;
+      while(shade>0 && target>histogram[c*256+shade]) target-=histogram[c*256+shade--];
+      paper[(row*cols+col)*3+c]=Math.max(112,shade);
+    }
+  }
+  for(let y=0;y<height;y++) {
+    const v=limit((y+.5)/tile-.5,0,rows-1), top=Math.floor(v), fy=v-top;
+    for(let x=0;x<width;x++) {
+      const p=y*width+x;
+      if (!data[4*p+3]) continue;
+      const u=limit((x+.5)/tile-.5,0,cols-1), left=Math.floor(u), fx=u-left;
+      const i=3*(top*cols+left), right=left+1<cols?3:0, down=top+1<rows?3*cols:0;
+      for(let c=0;c<3;c++) {
+        const a=i+c,b=a+down;
+        const bg=(paper[a]*(1-fx)+paper[a+right]*fx)*(1-fy)+(paper[b]*(1-fx)+paper[b+right]*fx)*fy;
+        result[p]=Math.max(result[p],1-data[4*p+c]/bg);
+      }
+    }
+  }
+  return result;
+}
+function updatePhoto() {
+  if (!photo) return;
+  error('');
+  const remove=$('removePaper').checked;
+  $('strength').disabled=!remove;
+  if (!remove) return ink.putImageData(photo,0,0);
+  const frame=ink.createImageData(photo.width,photo.height);
+  const threshold=.015+Number($('strength').value)*.003;
+  for(let p=0;p<contrast.length;p++) {
+    const opacity=limit((contrast[p]-threshold)/.30,0,1);
+    if (!opacity) continue;
+    const i=p*4;
+    for(let c=0;c<3;c++) frame.data[i+c]=photo.data[i+c];
+    frame.data[i+3]=photo.data[i+3]*opacity;
+  }
+  ink.putImageData(frame,0,0);
+}
+$('strength').oninput=updatePhoto;
+$('removePaper').onchange=updatePhoto;
 $('add').onclick = () => {
   clearPad();
   $('reuse').hidden = !last;
@@ -112,6 +175,13 @@ $('picture').onchange = async e => {
     clearPad();
     ink.drawImage(image,(pad.width-w)/2,(pad.height-h)/2,w,h);
     image.close();
+    photo=ink.getImageData(0,0,pad.width,pad.height);
+    contrast=estimateInk(photo);
+    $('removePaper').checked=true;
+    $('strength').value='35';
+    $('cleanup').hidden=false;
+    pad.classList.add('photo');
+    updatePhoto();
   } catch { error('Unable to read this signature image.'); }
 };
 function point(e) {
@@ -119,7 +189,7 @@ function point(e) {
   return [(e.clientX-rect.left)*pad.width/rect.width,(e.clientY-rect.top)*pad.height/rect.height];
 }
 pad.onpointerdown = e => {
-  if (!e.isPrimary) return;
+  if (!e.isPrimary || photo) return;
   error('');
   pad.setPointerCapture(e.pointerId);
   ink.strokeStyle = '#132747';
@@ -136,18 +206,17 @@ pad.onpointermove = e => {
   ink.moveTo(...point(e));
 };
 $('apply').onclick = () => {
-  // Crop transparent margins and remove plain white paper from scanned signatures.
+  // Crop transparent margins without changing the chosen background treatment.
   const pixels = ink.getImageData(0,0,pad.width,pad.height);
   const data = pixels.data;
   let left=pad.width, right=0, top=pad.height, bottom=0;
   for (let i=0;i<data.length;i+=4) {
-    if (Math.min(data[i],data[i+1],data[i+2])>239) data[i+3]=0;
     if (data[i+3]<12) continue;
     const x=(i/4)%pad.width, y=Math.floor(i/4/pad.width);
     left=Math.min(left,x); right=Math.max(right,x);
     top=Math.min(top,y); bottom=Math.max(bottom,y);
   }
-  if (right<=left || bottom<=top) return error('Draw or import a signature first.');
+  if (right<=left || bottom<=top) return error(photo ? 'No ink detected. Lower the strength or turn off background removal.' : 'Draw or import a signature first.');
   const cut = document.createElement('canvas');
   cut.width=right-left+1; cut.height=bottom-top+1;
   cut.getContext('2d').putImageData(pixels,-left,-top);
@@ -174,7 +243,8 @@ function position(el,m) {
 }
 function select(mark) {
   selected = mark;
-  $('controls').hidden = !mark;
+  $('controls').hidden = !marks.some(m=>m.number===number);
+  $('controls').classList.toggle('idle',!mark);
   for (const el of document.querySelectorAll('.mark')) el.classList.toggle('active',el.mark===mark);
   if (!mark) return;
   const max = Math.min(95,95/mark.ratio);
@@ -188,6 +258,7 @@ function select(mark) {
 const fingers = new Map();
 let moving = null;
 let resizeStart = null;
+let adjusted = false;
 function resizeEdge(m, start, pointer, rect) {
   // Keep the opposite edge stationary and expand equally on the other axis.
   const {edge, x, y, width, ratio} = start;
@@ -215,13 +286,14 @@ function stopGesture() {
   fingers.clear();
   moving = null;
   resizeStart = null;
+  adjusted = false;
   $('paper').style.touchAction = '';
 }
 $('paper').onpointerdown = e => {
   if (fingers.size >= 2 || e.button !== 0) return;
   if (!moving) {
     moving = e.target.closest('.mark');
-    if (!moving) return;
+    if (!moving) { select(null); return; }
     select(moving.mark);
     const edge = e.target.dataset.edge;
     if (edge) resizeStart = {...moving.mark,edge,pointerX:e.clientX,pointerY:e.clientY};
@@ -236,6 +308,8 @@ $('paper').onpointerdown = e => {
 $('paper').onpointermove = e => {
   if (!moving || !fingers.has(e.pointerId)) return;
   const before = gesture();
+  const previous = fingers.get(e.pointerId);
+  if (previous.x!==e.clientX || previous.y!==e.clientY) adjusted=true;
   fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});
   const after = gesture();
   const m = moving.mark;
@@ -258,7 +332,10 @@ $('paper').onpointermove = e => {
   position(moving,m);
 };
 function lift(e) {
-  if (fingers.delete(e.pointerId) && !fingers.size) stopGesture();
+  if (fingers.delete(e.pointerId) && !fingers.size) {
+    if (adjusted) select(null);
+    stopGesture();
+  }
 }
 for (const type of ['pointerup','pointercancel','lostpointercapture']) {
   $('paper').addEventListener(type,lift);
@@ -298,7 +375,7 @@ function refresh() {
       position(el,m);
     };
   }
-  select(selected);
+  select(null);
 }
 $('paper').onclick=e=>{ if(e.target===$('page')) select(null); };
 $('size').oninput=e=>{

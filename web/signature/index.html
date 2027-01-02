@@ -13,7 +13,7 @@ p{color:#526077;margin:8px auto 16px;max-width:440px}small{font-size:13px;color:
 #open{font-size:17px;padding:13px 36px}#bar{position:sticky;top:0;z-index:3;padding:10px;background:white;box-shadow:0 2px 8px #18253812}
 #filename{max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
 #paper{position:relative;max-width:820px;margin:10px auto 24px;box-shadow:0 3px 14px #1825381f;background:white}
-#page{display:block;width:100%;height:auto}.mark{position:absolute;touch-action:none;cursor:move;user-select:none;outline:1px dashed #6891cb}
+#page{display:block;width:100%;height:auto}.mark{position:absolute;touch-action:none;cursor:move;user-select:none}
 .mark.active{outline:2px solid #175ac4;background:#397aec0d}.mark img{display:block;width:100%;height:100%;pointer-events:none}
 .mark.active{z-index:1}
 .edge{display:none;position:absolute;touch-action:none;width:36px;height:36px;place-items:center}
@@ -36,6 +36,13 @@ dialog{border:none;border-radius:18px;padding:18px;width:min(94%,510px);color:in
 #pad{border:1px dashed #8492a9;border-radius:12px;width:100%;display:block;touch-action:none;background:linear-gradient(transparent 74%,#e5e8ee 74%,#e5e8ee 74.6%,transparent 74.6%);margin:12px auto}
 #cancel{float:right}#inkError{color:#ab231c}#loading{text-align:center;padding:18px}
 @media(max-width:540px){button{padding:8px 10px;font-size:14px}#filename{display:none}.row{gap:6px}#bar{padding:8px 3px}#controls{margin-top:4px}}
+#pad.photo{background:repeating-conic-gradient(#e8edf4 0 25%,white 0 50%) 0 0/20px 20px}
+#cleanup{margin:0 0 14px}
+#controls.idle>*{display:none}
+#controls.idle::after{content:"Tap a signature to resize or remove it.";display:grid;place-items:center;min-height:44px;color:#526077}
+#cleanup label{display:flex;gap:8px;align-items:center;min-height:38px}
+#cleanup input[type=checkbox]{width:20px;height:20px;accent-color:#c52f25}
+#strength{flex:1;min-width:80px}
 </style></head><body>
 <input type="file" id="pdf" accept="application/pdf" hidden><input id="picture" type="file" accept="image/png,image/jpeg" hidden>
 <div id="msg" role="status"></div>
@@ -57,6 +64,11 @@ dialog{border:none;border-radius:18px;padding:18px;width:min(94%,510px);color:in
 <dialog id="draw"><button id="cancel" aria-label="Cancel">✕</button><h2>Your signature</h2>
 <p>Draw with a finger, stylus or mouse.</p>
 <canvas id="pad" width="1200" height="470" aria-label="Draw your signature"></canvas>
+<div id="cleanup" hidden>
+  <label><input id="removePaper" type="checkbox" checked> Remove paper background</label>
+  <label>Strength <input id="strength" type="range" min="0" max="100" value="35"></label>
+  <small>Checks show transparent areas. Lower the strength for faint ink. Clear to draw instead.</small>
+</div>
 <div class="row"><button id="clear">Clear</button><button id="import">Import image</button><button class="primary" id="apply">Place signature</button></div>
 <p id="inkError" role="alert"></p><button id="reuse" hidden>Reuse last signature</button>
 </dialog>
