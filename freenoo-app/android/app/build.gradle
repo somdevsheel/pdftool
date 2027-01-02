@@ -211,3 +211,16 @@ dependencies {
         implementation jscFlavor
     }
 }
+
+// Package the shared editor for offline use, including PDF.js and PDF output code.
+def signatureSource = file("$projectRoot/../web/signature")
+def signatureAssets = layout.buildDirectory.dir("generated/signAssets")
+android.sourceSets.main.assets.srcDir(signatureAssets)
+def buildSignatureEditor = tasks.register("buildSignatureEditor", Exec) {
+    inputs.dir(signatureSource)
+    inputs.file(file("$projectRoot/package-lock.json"))
+    outputs.dir(signatureAssets)
+    workingDir projectRoot
+    commandLine "node", new File(signatureSource, "build.cjs").absolutePath, "--android"
+}
+tasks.named("preBuild").configure { dependsOn buildSignatureEditor }

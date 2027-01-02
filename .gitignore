@@ -41,3 +41,5 @@ keystore.properties
 # Deploy script artifacts on the server
 .deploy-backup/
 .deploy.lock
+
+/web/public/sign-editor/

@@ -132,6 +132,11 @@ const ALL_EDIT_TOOLS = [
     ),
   },
   {
+    ...pdfCatalog['fill-sign'],
+    color: '#9664d8',
+    icon: <svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="#a579ec" strokeWidth="2" strokeLinecap="round"><path d="M5 33h30M9 26l2-7L27 3l6 6-16 16-8 1ZM24 6l6 6" /></svg>,
+  },
+  {
     ...pdfCatalog['protect'],
     color: '#5BB8F5',
     icon: (

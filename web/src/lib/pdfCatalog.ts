@@ -133,8 +133,8 @@ export const pdfCatalog = {
   },
   "fill-sign": {
     id: "fill-sign",
-    name: "Fill & Sign",
-    desc: "Complete a form and add your signature",
+    name: "Sign PDF",
+    desc: "Draw or import a signature and place it on a PDF",
     route: "/sign-pdf",
   },
   "request-signatures": {
@@ -177,9 +177,7 @@ export const pdfCatalog = {
 export const COMING_SOON = new Set([
   "edit",
   "ocr",
-  "fill-sign",
   "request-signatures",
-  "add-signature",
   "esign-template",
   "web-form",
   "send-bulk",

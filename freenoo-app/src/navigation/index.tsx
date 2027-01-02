@@ -9,6 +9,7 @@ import { useTheme } from '../theme/useTheme';
 import { Theme } from '../theme';
 import { ensurePreviewableUri } from '../utils/localFiles';
 
+import { SignScreen } from '../screens/Sign';
 import { PrepScreen } from '../screens/Prep';
 import { HomeScreen } from '../screens/Home';
 import { FilesScreen } from '../screens/Files';
@@ -134,6 +135,7 @@ export function Navigation() {
         headerTitleStyle: { fontWeight: '700' },
         headerShadowVisible: false,
       }}>
+        <Stack.Screen name="SignPdf" component={SignScreen} options={{ title: 'Sign PDF' }} />
         <Stack.Screen name="Prep" component={PrepScreen} options={{ title: 'Upload studio' }} />
         <Stack.Screen name="Main" component={HomeTabs} options={{ headerShown: false }} />
         <Stack.Screen

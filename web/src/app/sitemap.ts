@@ -28,6 +28,7 @@ const PRIMARY: string[] = [
   '/android-app',
   '/image-tools',
   ...imageTools.map(t => '/' + t.slug),
+  '/sign-pdf',
   '/merge-pdf',
   '/compress-pdf',
   '/split-pdf',

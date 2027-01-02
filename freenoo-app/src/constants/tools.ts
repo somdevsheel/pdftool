@@ -19,7 +19,7 @@ export const TOOLS: Tool[] = [
   { id: 'number',      name: 'Number Pages',    desc: 'Add page numbers',              icon: { name: 'list-outline' },       color: '#FF4D8B', category: 'PDF Tools',        endpoint: ENDPOINTS.numberPages, inputType: 'pdf',         outputExt: 'pdf' },
   { id: 'crop',        name: 'Crop PDF',        desc: 'Trim page margins',             icon: { name: 'resize-outline' },     color: '#4DFFDB', category: 'PDF Tools',        endpoint: ENDPOINTS.crop,        inputType: 'pdf',         outputExt: 'pdf' },
   { id: 'insert',      name: 'Insert Pages',    desc: 'Add pages to PDF',              icon: { name: 'add-circle-outline' }, color: '#FFD74D', category: 'PDF Tools',        endpoint: ENDPOINTS.insertPages, inputType: 'multi-pdf',   outputExt: 'pdf' },
-  { id: 'sign',        name: 'Sign PDF',        desc: 'Add signature (coming soon)',   icon: { name: 'create-outline' },     color: '#8B4DFF', category: 'Security Tools',   endpoint: '',                    inputType: 'pdf',         outputExt: 'pdf',   disabled: true },
+  { id: 'sign',        name: 'Sign PDF',        desc: 'Draw or import a signature',   icon: { name: 'create-outline' },     color: '#8B4DFF', category: 'Security Tools',   endpoint: '',                    inputType: 'pdf',         outputExt: 'pdf',   screen: 'SignPdf', disabled: Platform.OS !== 'android' },
 ];
 
 if (Platform.OS === 'android') {

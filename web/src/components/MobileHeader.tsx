@@ -26,6 +26,7 @@ const HOME_NAV = [
   ['Edit',      '#edit'],
   ['Convert',   '#convert'],
   ['Guides',    '/blog'],
+  ['Sign PDF', '/sign-pdf'],
   ['Images', '/image-tools'],
   ['Tech News', '/tech-news'],
 ];
@@ -37,6 +38,7 @@ const TOOL_NAV = [
   ['Rotate',      '/rotate-pdf'],
   ['JPG→PDF',     '/jpg-to-pdf'],
   ['Guides',      '/blog'],
+  ['Sign PDF', '/sign-pdf'],
   ['Images', '/image-tools'],
   ['Tech News',   '/tech-news'],
   ['All tools →', '/'],
