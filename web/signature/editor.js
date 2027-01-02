@@ -187,6 +187,25 @@ function select(mark) {
 // the page outside it. This keeps small signatures easy to enlarge.
 const fingers = new Map();
 let moving = null;
+let resizeStart = null;
+function resizeEdge(m, start, pointer, rect) {
+  // Keep the opposite edge stationary and expand equally on the other axis.
+  const {edge, x, y, width, ratio} = start;
+  const horizontal = edge === 'left' || edge === 'right';
+  const dx = (pointer.x-start.pointerX)/rect.width;
+  const dy = (pointer.y-start.pointerY)/rect.height;
+  const delta = horizontal ? dx : dy/ratio;
+  const reverse = edge === 'left' || edge === 'top';
+  const cx = x+width/2, cy = y+width*ratio/2;
+  const available = horizontal
+    ? Math.min(reverse ? x+width : 1-x, 2*Math.min(cy,1-cy)/ratio)
+    : Math.min((reverse ? y+width*ratio : 1-y)/ratio, 2*Math.min(cx,1-cx));
+  const maximum = Math.min(available, +$('size').max/100);
+  m.width = limit(width+(reverse ? -delta : delta), Math.min(maximum,+$('size').min/100), maximum);
+  m.x = horizontal ? x+(reverse ? width-m.width : 0) : cx-m.width/2;
+  m.y = horizontal ? cy-m.width*ratio/2 : y+(reverse ? width-m.width : 0)*ratio;
+  $('size').value = m.width*100;
+}
 function gesture() {
   const [a,b] = fingers.values();
   if (!b) return {x:a.x,y:a.y,distance:0};
@@ -195,6 +214,7 @@ function gesture() {
 function stopGesture() {
   fingers.clear();
   moving = null;
+  resizeStart = null;
   $('paper').style.touchAction = '';
 }
 $('paper').onpointerdown = e => {
@@ -203,7 +223,11 @@ $('paper').onpointerdown = e => {
     moving = e.target.closest('.mark');
     if (!moving) return;
     select(moving.mark);
+    const edge = e.target.dataset.edge;
+    if (edge) resizeStart = {...moving.mark,edge,pointerX:e.clientX,pointerY:e.clientY};
     $('paper').style.touchAction = 'none';
+  } else {
+    resizeStart = null; // A second finger switches to pinch.
   }
   e.preventDefault();
   moving.setPointerCapture(e.pointerId);
@@ -216,6 +240,11 @@ $('paper').onpointermove = e => {
   const after = gesture();
   const m = moving.mark;
   const rect = $('page').getBoundingClientRect();
+  if (resizeStart) {
+    resizeEdge(m,resizeStart,after,rect);
+    position(moving,m);
+    return;
+  }
   if (before.distance > 1 && after.distance > 1) {
     const scale = after.distance / before.distance;
     const width = limit(m.width * scale, +$('size').min/100, +$('size').max/100);
@@ -239,7 +268,7 @@ function refresh() {
   stopGesture();
   $('paper').querySelectorAll('.mark').forEach(el=>el.remove());
   $('save').disabled = !marks.length;
-  $('hint').textContent = marks.length ? marks.length+' placed · Drag to move. Pinch to resize.' : 'Add a signature, then drag it into place.';
+  $('hint').textContent = marks.length ? 'Drag to move. Pinch or drag a blue dot to resize.' : 'Add a signature, then drag it into place.';
   for (const m of marks.filter(mark=>mark.number===number)) {
     const el = document.createElement('div');
     el.className='mark';
@@ -251,6 +280,13 @@ function refresh() {
     image.src=m.image.src;
     image.alt='';
     el.append(image);
+    for (const edge of ['left','right','top','bottom']) {
+      const handle = document.createElement('span');
+      handle.className = 'edge';
+      handle.dataset.edge = edge;
+      handle.title = 'Resize from '+edge;
+      el.append(handle);
+    }
     position(el,m);
     $('paper').append(el);
     el.onfocus=()=>select(m);

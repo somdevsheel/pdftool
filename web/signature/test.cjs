@@ -30,6 +30,25 @@ for(let n=1;n<=4;n++){
  mark.setPointerCapture=()=>{};
  const pointer=(pointerId,clientX,clientY,target=mark)=>({target,pointerId,clientX,clientY,button:0,preventDefault(){}});
  const near=(v,expected)=>{if(Math.abs(v-expected)>0.0001)throw Error(v+' != '+expected)};
+ const m=mark.mark, original={...m};
+ for(const [edge,dx,dy] of [['left',-10,0],['right',10,0],['top',0,-5],['bottom',0,5]]){
+   const handle=mark.querySelector('[data-edge='+edge+']');
+   paper.onpointerdown(pointer(5,150,220,handle));
+   paper.onpointermove(pointer(5,150+dx,220+dy));
+   assert.ok(m.width>original.width);
+   near(Number($('size').value),m.width*100);
+   near(m.ratio,original.ratio);
+   if(dx) near(m.x+(dx<0?m.width:0),original.x+(dx<0?original.width:0));
+   if(dy) near(m.y+(dy<0?m.width*m.ratio:0),original.y+(dy<0?original.width*m.ratio:0));
+   paper.onpointermove(pointer(5,150+dx*500,220+dy*500));
+   assert.ok(m.x>=0 && m.y>=0 && m.x+m.width<=1.00001 && m.y+m.width*m.ratio<=1.00001);
+   paper.onpointermove(pointer(5,150-dx*500,220-dy*500));
+   near(m.width,.04);
+   paper.onpointermove(pointer(5,150,220));
+   near(m.x,original.x);near(m.y,original.y);near(m.width,original.width);
+   const end=new w.Event('pointerup');end.pointerId=5;paper.dispatchEvent(end);
+ }
+ console.log('PASS four edges, anchored resize and page bounds, page',n);
  paper.onpointerdown(pointer(1,150,220));
  paper.onpointerdown(pointer(2,250,220,$('page')));
  paper.onpointermove(pointer(2,300,220));
