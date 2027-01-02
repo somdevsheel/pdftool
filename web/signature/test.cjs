@@ -137,5 +137,28 @@ for(let n=1;n<=4;n++){
 }
 await result.destroy();
 console.log('PASS signed PDF placement across four page rotations');
+const countMarks=()=>w.document.querySelectorAll('.mark').length;
+const before=countMarks();
+$('addName').onclick();
+$('typed').value='Alex';
+$('typed').oninput();
+$('apply').onclick();
+assert.equal(countMarks(),before+1);
+$('undo').onclick();
+assert.equal(countMarks(),before);
+$('redo').onclick();
+assert.equal(countMarks(),before+1);
+const added=Array.from(w.document.querySelectorAll('.mark')).pop();
+added.onfocus();
+$('repeat').onclick();
+$('allPages').checked=false;
+$('ranges').value='1-99';
+await $('pageForm').onsubmit({preventDefault(){}});
+assert.ok($('pageError').textContent);
+$('ranges').value='1-4';
+await $('pageForm').onsubmit({preventDefault(){}});
+assert.equal($('pageError').textContent,'');
+assert.match($('hint').textContent,/Copies added to 3/);
+console.log('PASS typed name, undo, redo and page range validation');
 w.close();
 })().catch(e=>{console.error(e.stack.slice(0,550));process.exitCode=1});

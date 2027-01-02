@@ -49,7 +49,7 @@ $('pdf').onchange = async e => {
 function reset() {
   pdf?.destroy();
   pdf = original = selected = last = null;
-  marks = [];
+  marks = []; past.length=future.length=0; historyButtons();
   number = 1;
   $('page').width = 1;
   $('work').hidden = true;
@@ -154,13 +154,185 @@ function updatePhoto() {
 }
 $('strength').oninput=updatePhoto;
 $('removePaper').onchange=updatePhoto;
-$('add').onclick = () => {
+const past=[], future=[];
+let beforeDrag, sliding=false;
+const snapshot=()=>marks.map(m=>({...m}));
+function historyButtons(){
+  $('undo').disabled=!past.length;
+  $('redo').disabled=!future.length;
+}
+function record(previous=snapshot()){
+  past.push(previous);
+  if(past.length>35)past.shift();
+  future.length=0;
+  historyButtons();
+}
+function restore(from,to){
+  if(!from.length||busy)return;
+  to.push(snapshot());
+  marks=from.pop();
+  selected=null;
+  refresh();
+  historyButtons();
+}
+$('undo').onclick=()=>restore(past,future);
+$('redo').onclick=()=>restore(future,past);
+const libraryKey='freenoo.signatures.v1';
+function savedItems(){
+  try {
+    return JSON.parse(localStorage.getItem(libraryKey)||'[]').filter(item=>
+      item.src?.startsWith('data:image/png;base64,') && Number.isFinite(item.aspect) && item.aspect>0
+    ).slice(0,6);
+  } catch {return [];}
+}
+function library(){
+  $('library').replaceChildren();
+  const items=savedItems();
+  items.forEach(item=>{
+    const use=document.createElement('button'),img=new Image(),forget=document.createElement('button');
+    img.src=item.src;img.alt='Use saved '+item.kind;use.append(img);
+    use.onclick=()=>place(item);
+    forget.textContent='Forget';
+    forget.onclick=()=>{
+      try {
+        localStorage.setItem(libraryKey,JSON.stringify(items.filter(x=>x!==item)));
+        library();
+      } catch {error('Unable to update saved items.');}
+    };
+    const group=document.createElement('div');group.append(use,forget);$('library').append(group);
+  });
+}
+let kind='signature',typing=false,colour='#132747';
+if(typeof FontFace!=='undefined'){
+  for(const [family,data] of Object.entries(BUNDLED_FONTS)){
+    const font=new FontFace(family,'url(data:font/woff2;base64,'+data+')');
+    document.fonts.add(font);
+    font.load().then(()=>{if(typing)paintText();}).catch(()=>{});
+  }
+}
+function paintText(){
+  ink.clearRect(0,0,pad.width,pad.height);
+  const text=$('typed').value.trim();
+  if(!text)return;
+  ink.save();
+  ink.font='160px '+$('font').value;
+  ink.textAlign='center';ink.textBaseline='middle';ink.fillStyle=colour;
+  const factor=Math.min(1,1120/Math.max(1,ink.measureText(text).width));
+  ink.translate(600,235);ink.scale(factor,factor);
+  ink.fillText(text,0,0);
+  ink.restore();
+}
+$('typed').oninput=$('font').onchange=paintText;
+for(const [label,value] of Object.entries({Navy:'#132747',Black:'#141414',Blue:'#144bb4',Red:'#af2828',Green:'#146143'})){
+  const button=document.createElement('button');
+  button.title=label;button.setAttribute('aria-label',label);
+  button.style.setProperty('--ink',value);
+  button.setAttribute('aria-pressed',String(value===colour));
+  button.onclick=()=>{
+    colour=value;
+    for(const b of $('palette').children)b.setAttribute('aria-pressed',String(b===button));
+    if(typing)paintText();
+    else if(!photo){
+      ink.save();ink.globalCompositeOperation='source-in';ink.fillStyle=value;
+      ink.fillRect(0,0,pad.width,pad.height);ink.restore();
+    }
+  };
+  $('palette').append(button);
+}
+function mode(type){
   clearPad();
-  $('reuse').hidden = !last;
+  typing=type;
+  $('typeTools').hidden=!type;
+  $('instructions').textContent=type?'Type the text to place.':kind==='stamp'?'Import a PNG or JPG of your stamp.':'Draw with a finger, stylus or mouse.';
+  $('palette').hidden=kind==='stamp';
+  $('hand').hidden=$('type').hidden=kind!=='signature';
+  $('import').hidden=!['signature','stamp'].includes(kind);
+  $('hand').classList.toggle('primary',!type);
+  $('type').classList.toggle('primary',type);
+  if(type)paintText();
+}
+function openMark(next){
+  kind=next;
+  $('heading').textContent=({signature:'Your signature',stamp:'Company stamp',name:'Add name',date:'Add date',text:'Add text'})[kind];
+  $('remember').checked=false;
+  $('rememberRow').hidden=!['signature','stamp'].includes(kind);
+  $('apply').textContent='Place '+kind;
+  $('typed').placeholder=kind==='text'?'Enter text':kind==='date'?'Enter date':'Your name';
+  $('typed').value=kind==='date'?new Date().toLocaleDateString('en-GB'):'';
+  $('font').value=kind==='signature'?'dancing-script':'sans-serif';
+  $('reuse').hidden=!last||last.kind!==kind;
+  $('reuse').textContent='Reuse last '+kind;
+  library();
+  $('library').hidden=$('rememberRow').hidden;
+  mode(!['signature','stamp'].includes(kind));
   $('draw').showModal();
+  if(typing)$('typed').focus();
+}
+$('add').onclick=()=>openMark('signature');
+$('stamp').onclick=()=>openMark('stamp');
+$('addName').onclick=()=>openMark('name');
+$('addDate').onclick=()=>openMark('date');
+$('addText').onclick=()=>openMark('text');
+$('hand').onclick=()=>mode(false);
+$('type').onclick=()=>{mode(true);$('typed').focus();};
+$('rotate').onclick=async()=>{
+  if(!selected||busy)return;
+  const m=selected;
+  lock(true);
+  try {
+    const img=new Image();img.src=m.image.src;await img.decode();
+    const out=document.createElement('canvas');
+    out.width=img.height;out.height=img.width;
+    const ctx=out.getContext('2d');ctx.translate(out.width,0);ctx.rotate(Math.PI/2);ctx.drawImage(img,0,0);
+    record();
+    const cx=m.x+m.width/2, cy=m.y+m.width*m.ratio/2;
+    const ratio=out.height/out.width*$('page').width/$('page').height;
+    m.width=Math.min(m.width*m.image.aspect,.95,.95/ratio);
+    m.ratio=ratio;m.x=cx-m.width/2;m.y=cy-m.width*ratio/2;
+    m.image={...m.image,src:out.toDataURL(),aspect:out.height/out.width};
+    refresh();select(m);
+  }catch{message('Could not rotate this item.');}finally{lock(false);}
+};
+$('repeat').onclick=()=>{
+  if(!selected)return;
+  $('pageError').textContent='';
+  $('pagesDialog').showModal();
+};
+$('cancelPages').onclick=()=>$('pagesDialog').close();
+$('allPages').onchange=()=>{$('ranges').disabled=$('allPages').checked;};
+$('pageForm').onsubmit=async e=>{
+  e.preventDefault();
+  if(busy||!selected)return;
+  $('pageError').textContent='';
+  const m=selected, targets=new Set();
+  lock(true);
+  try{
+    const ranges=$('allPages').checked?'1-'+pdf.numPages:$('ranges').value;
+    for(const token of ranges.split(',')){
+      const match=/^\s*(\d+)(?:\s*-\s*(\d+))?\s*$/.exec(token);
+      if(!match)throw Error();
+      const start=+match[1],end=+(match[2]||start);
+      if(start<1||end>pdf.numPages||end<start)throw Error();
+      for(let i=start;i<=end;i++)if(i!==number)targets.add(i);
+    }
+    if(!targets.size)throw Error();
+    const additions=[];
+    for(const i of targets){
+      const view=(await pdf.getPage(i)).getViewport({scale:1});
+      const ratio=m.image.aspect*view.width/view.height;
+      const width=Math.min(m.width,.95/ratio);
+      const x=limit(m.x,0,1-width),y=limit(m.y,0,1-width*ratio);
+      if(!marks.some(t=>t.number===i&&t.image===m.image&&t.x===x&&t.y===y&&t.width===width))
+        additions.push({...m,number:i,ratio,width,x,y});
+    }
+    if(additions.length){record();marks.push(...additions);}
+    $('pagesDialog').close();refresh();
+    $('hint').textContent=additions.length?'Copies added to '+additions.length+' more page(s).':'Copies already in place.';
+  }catch{$('pageError').textContent='Select other pages between 1 and '+pdf.numPages+'.';}
+  finally{lock(false);}
 };
 $('cancel').onclick = () => $('draw').close();
-$('clear').onclick = clearPad;
+$('clear').onclick = ()=>{ $('typed').value='';mode(typing); };
 $('import').onclick = () => $('picture').click();
 $('picture').onchange = async e => {
   const file = e.target.files[0];
@@ -172,7 +344,9 @@ $('picture').onchange = async e => {
     const image = await createImageBitmap(file);
     const scale = Math.min(pad.width/image.width,pad.height/image.height);
     const w = image.width*scale, h = image.height*scale;
-    clearPad();
+    mode(false);
+    $('palette').hidden=true;
+    $('instructions').textContent='Check the transparent preview before placing.';
     ink.drawImage(image,(pad.width-w)/2,(pad.height-h)/2,w,h);
     image.close();
     photo=ink.getImageData(0,0,pad.width,pad.height);
@@ -189,10 +363,10 @@ function point(e) {
   return [(e.clientX-rect.left)*pad.width/rect.width,(e.clientY-rect.top)*pad.height/rect.height];
 }
 pad.onpointerdown = e => {
-  if (!e.isPrimary || photo) return;
+  if (!e.isPrimary || photo || typing || kind==="stamp") return;
   error('');
   pad.setPointerCapture(e.pointerId);
-  ink.strokeStyle = '#132747';
+  ink.strokeStyle = colour;
   ink.lineWidth = 7;
   ink.lineCap = ink.lineJoin = 'round';
   ink.beginPath();
@@ -220,7 +394,14 @@ $('apply').onclick = () => {
   const cut = document.createElement('canvas');
   cut.width=right-left+1; cut.height=bottom-top+1;
   cut.getContext('2d').putImageData(pixels,-left,-top);
-  last = {src:cut.toDataURL(),aspect:cut.height/cut.width};
+  last = {src:cut.toDataURL(),aspect:cut.height/cut.width,kind};
+  if($('remember').checked && !$('rememberRow').hidden){
+    try{
+      const items=savedItems().filter(i=>i.src!==last.src);
+      if(items.length>=6)return error('Forget a saved item first or untick Save.');
+      localStorage.setItem(libraryKey,JSON.stringify([last,...items]));
+    }catch{return error('Storage unavailable. Untick Save to place without storing.');}
+  }
   place(last);
 };
 $('reuse').onclick = () => place(last);
@@ -232,7 +413,7 @@ function place(image) {
   const rect = page.getBoundingClientRect();
   const center = limit((innerHeight*.55-rect.top)/rect.height,0,1);
   selected = {image,number,ratio,width,x:(1-width)/2,y:center-width*ratio/2};
-  marks.push(selected);
+  record();marks.push(selected);
   refresh();
 }
 function position(el,m) {
@@ -243,6 +424,7 @@ function position(el,m) {
 }
 function select(mark) {
   selected = mark;
+  sliding=false;
   $('controls').hidden = !marks.some(m=>m.number===number);
   $('controls').classList.toggle('idle',!mark);
   for (const el of document.querySelectorAll('.mark')) el.classList.toggle('active',el.mark===mark);
@@ -294,7 +476,7 @@ $('paper').onpointerdown = e => {
   if (!moving) {
     moving = e.target.closest('.mark');
     if (!moving) { select(null); return; }
-    select(moving.mark);
+    beforeDrag=snapshot();select(moving.mark);
     const edge = e.target.dataset.edge;
     if (edge) resizeStart = {...moving.mark,edge,pointerX:e.clientX,pointerY:e.clientY};
     $('paper').style.touchAction = 'none';
@@ -333,7 +515,7 @@ $('paper').onpointermove = e => {
 };
 function lift(e) {
   if (fingers.delete(e.pointerId) && !fingers.size) {
-    if (adjusted) select(null);
+    if (adjusted) { record(beforeDrag); select(null); }
     stopGesture();
   }
 }
@@ -352,6 +534,7 @@ function refresh() {
     el.tabIndex=0;
     el.setAttribute('role','button');
     el.setAttribute('aria-label','Signature. Use arrow keys to move.');
+    el.setAttribute('aria-label',m.image.kind+'. Use arrow keys to move.');
     el.mark=m;
     const image = new Image();
     image.src=m.image.src;
@@ -370,6 +553,7 @@ function refresh() {
     el.onkeydown=e=>{
       if (!e.key.startsWith('Arrow')) return;
       e.preventDefault();
+      if(!e.repeat)record();
       m.x += (Number(e.key==='ArrowRight')-Number(e.key==='ArrowLeft'))*.005;
       m.y += (Number(e.key==='ArrowDown')-Number(e.key==='ArrowUp'))*.005;
       position(el,m);
@@ -380,11 +564,13 @@ function refresh() {
 $('paper').onclick=e=>{ if(e.target===$('page')) select(null); };
 $('size').oninput=e=>{
   if (!selected) return;
+  if(!sliding){record();sliding=true;}
   selected.width=Number(e.target.value)/100;
   position(document.querySelector('.mark.active'),selected);
 };
-$('remove').onclick=()=>{ marks=marks.filter(m=>m!==selected); selected=null; refresh(); };
-$('copy').onclick=()=>{ selected={...selected,x:selected.x+.04,y:selected.y+.06}; marks.push(selected); refresh(); };
+$('size').onchange=()=>{sliding=false;};
+$('remove').onclick=()=>{ record(); marks=marks.filter(m=>m!==selected); selected=null; refresh(); };
+$('copy').onclick=()=>{ record(); selected={...selected,x:selected.x+.04,y:selected.y+.06}; marks.push(selected); refresh(); };
 
 $('save').onclick=async()=>{
   if (!marks.length || busy) return;

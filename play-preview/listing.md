@@ -1,10 +1,13 @@
 # FreeNoo: PDF Editor & Scanner
 
-Scan, merge and compress PDFs. Resize photos and signatures for applications.
+Fill, sign, scan and merge PDFs. Resize photos and signatures for applications.
 
 ## Full description
 
 Scan a paper document, combine several files or prepare a photo for an online form. FreeNoo brings everyday PDF and image tools together on Android. No account is needed for basic tasks.
+
+FILL AND SIGN
+Draw, type or import a signature. Add a date, name, text or company stamp. Resize with two fingers or drag an edge. Repeat a mark on selected pages and save a separate PDF copy. Signatures are visible marks without digital certification. Save signatures for reuse only on a private device.
 
 SCAN AND ORGANIZE
 • Scan documents with your phone and turn photos into a PDF.

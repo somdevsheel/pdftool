@@ -135,7 +135,7 @@ export function Navigation() {
         headerTitleStyle: { fontWeight: '700' },
         headerShadowVisible: false,
       }}>
-        <Stack.Screen name="SignPdf" component={SignScreen} options={{ title: 'Sign PDF' }} />
+        <Stack.Screen name="SignPdf" component={SignScreen} options={{ title: 'Fill & Sign PDF' }} />
         <Stack.Screen name="Prep" component={PrepScreen} options={{ title: 'Upload studio' }} />
         <Stack.Screen name="Main" component={HomeTabs} options={{ headerShown: false }} />
         <Stack.Screen

@@ -43,7 +43,7 @@ export function SignScreen({ navigation }: any) {
         allowUniversalAccessFromFileURLs={false}
         setSupportMultipleWindows={false}
         setBuiltInZoomControls={false}
-        domStorageEnabled={false}
+        domStorageEnabled={true}
         onMessage={receive}
       />
     </SafeAreaView>
